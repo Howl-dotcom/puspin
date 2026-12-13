@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ vars.ITCH_GAME != '' }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: python3 build.py
       - name: Upload with butler
         env:
