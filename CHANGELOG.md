@@ -2,6 +2,24 @@
 
 All notable changes to Puspin. Versions follow `0.MINOR.PATCH` during early access.
 
+## [0.4.0] - 2026-12-13 · Gulo sa Kalye
+### Added
+- **Steal food** from new tinderas: Lechon at Aling Tess's karinderya, Tuyo at Aling Nena's sari-sari store, Pandesal at Kuya Jun's stall, Fishball at Kuya Ben's cart.
+  Snatch it in your mouth when they look away, then eat it somewhere nobody is chasing you.
+- **Knockable physics props:** plates, glasses, bottles, sardine cans, candy jars, kaldero, thermos, oil bottles, plant pots, buckets.
+  Swat them with [E] or sprint through them; they fly, bounce, break and make noise that turns the owners' heads.
+- **5-paw wanted escalation:** witnesses (owners and pedestrians) raise the heat; owners chase with a walis;
+  3 paws spawns barangay tanods, 4 brings more, 5 lets askals loose (dogs can't climb).
+- **BUSTED** ("HULI KA!") when caught at 2+ paws: lose what you carry and some tansan, heat resets.
+- **Hiding:** cardboard KAHON boxes (pursuers who saw you get in will check them), plus crowds (2+ people) at low heat, on top of rooftops and alleys.
+- **Pranks:** Tsinelas Thief (Totoy, Embo), Photobomb a selfie and Trip the Jogger (BGC), Sit on a laptop (Ayala café, Makati).
+- **Taglish speech bubbles** for tinderas, tanods, askals, pedestrians and kids.
+- **New street jobs:** Merienda Raid, Gulo Time, pranks, Great Escape.
+- How to Play panel explains the chaos systems.
+
+### Fixed
+- Pursuers and the existing tanod no longer see or catch the cat while it hides in a kahon.
+
 ## [0.3.0] - 2026-12-13
 ### Added
 - GTA-style "switch" intro when you press Play: the camera drops from the sky onto Puspin in three thumps, then lands on a random scene

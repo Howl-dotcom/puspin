@@ -32,7 +32,7 @@ def main():
     if DEV:
         code = code.replace('window.__game={keys,', 'window.__game={scene,colliders,watchers,gates,ROUTE,P2W,GATEPTS,toW,distOf,keys,', 1)
         code += ('\nObject.assign(window.__game,{WX,setWeather,FLOOD,WATER,VEHS,LANES,JOBS,REP,TEMPLATES,KM,KPLACE,'
-                 'spawnJob,tryLeap,NIGHT,POOL,G,cat,VEHS,VMODEL,scene,INTRO,SCENES,startIntro,camera});')
+                 'spawnJob,tryLeap,NIGHT,POOL,G,cat,VEHS,VMODEL,scene,INTRO,SCENES,startIntro,camera,CH,peds,TEMPLATES,addWanted,interactables});')
     js = '\n{\n' + code + '\n}\n'
     html = (ROOT / 'src' / 'index.html').read_text()
     html = html.replace('<!-- @GAME_JS -->', lambda_safe(js), 1)

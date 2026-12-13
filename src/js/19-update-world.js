@@ -12,12 +12,12 @@ function updateNPCs(dt){
     if(w.susp>=1){w.susp=0;w.h.arms[0].rotation.x=-2.5;shoo(w.pos,`${w.name}: "Shoo! Psst psst!" — wait for them to look away, or meow from afar to distract.`);}
     else w.h.arms[0].rotation.x=lerp(w.h.arms[0].rotation.x,0,dt*3);}
   for(const g of guards){const h=g.h;const dvec=P.pos.clone().sub(g.pos);const dist=Math.hypot(dvec.x,dvec.z);const ang=Math.atan2(dvec.x,dvec.z);
-    const visible=G.wanted>=1&&distOf(P.pos.x,P.pos.z)===g.d&&dist<10&&(Math.abs(angDiff(ang,g.yaw))<.65||dist<2.2)&&(P.pos.y<2.2||dist<2.5)&&!P.napping;
+    const visible=G.wanted>=1&&distOf(P.pos.x,P.pos.z)===g.d&&dist<10&&(Math.abs(angDiff(ang,g.yaw))<.65||dist<2.2)&&(P.pos.y<2.2||dist<2.5)&&!P.napping&&!CH.inBox;
     let spd=0,tgt=null;
     if(g.rest>0){g.rest-=dt;}
     else if(g.state==='chase'){if(visible){g.lost=0;G.lastSeen=t;}else g.lost+=dt;
       if(g.lost>3||G.wanted===0){g.state='patrol';}else{tgt=P.pos;spd=Math.min(5.4,3.3+.4*G.wanted);anyChase=true;
-        if(dist<.9&&P.pos.y<1.2&&P.stun<=0){shoo(g.pos,`Caught by the ${g.d==0?'tanod':'security guard'}! −10 TANSAN. Hide on rooftops or in alleys to lose the heat.`,10);g.rest=3;g.state='patrol';}}}
+        if(dist<.9&&P.pos.y<1.2&&P.stun<=0&&!CH.inBox){shoo(g.pos,`Caught by the ${g.d==0?'tanod':'security guard'}! −10 TANSAN. Hide on rooftops or in alleys to lose the heat.`,10);g.rest=3;g.state='patrol';}}}
     else{if(visible){g.state='chase';sfx.alert();}tgt=g.path[g.pi];spd=1.5;if(Math.hypot(tgt.x-g.pos.x,tgt.z-g.pos.z)<.4)g.pi=(g.pi+1)%g.path.length;}
     if(tgt&&spd){const dx=tgt.x-g.pos.x,dz=tgt.z-g.pos.z,l=Math.hypot(dx,dz);if(l>.05){g.pos.x+=dx/l*spd*dt;g.pos.z+=dz/l*spd*dt;g.yaw=lerpAng(g.yaw,Math.atan2(dx,dz),1-Math.pow(.001,dt));}
       pushOut2D(g.pos,.3);lineWallPush(g.pos,.3);if(distOf(g.pos.x,g.pos.z)!==g.d){g.pos.x-=dx/l*spd*dt*1.2;g.pos.z-=dz/l*spd*dt*1.2;}g.phase+=spd*dt*3.2;}

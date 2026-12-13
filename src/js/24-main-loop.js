@@ -3,7 +3,7 @@ let last=performance.now();
 function frame(now){requestAnimationFrame(frame);let dt=Math.min(.05,(now-last)/1000);last=now;step(dt);render();}
 function step(dt){const t=G.time;
   const sim=!G.paused&&!G.overlay;
-  if(sim){G.time+=dt;G.clock+=dt/3;updatePlayer(dt);updateNPCs(dt);updFlood(dt);updTraffic(dt);updJobs(dt);updateObjects(dt);updateWanted(dt);updParts(dt);}
+  if(sim){G.time+=dt;G.clock+=dt/3;updatePlayer(dt);updateNPCs(dt);updFlood(dt);updTraffic(dt);updJobs(dt);updateObjects(dt);updateWanted(dt);updChaos(dt);updParts(dt);}
   else if(G.overlay==='map'){for(let d=1;d<3;d++)if(G.revealAnim[d]>0&&G.reveal[d]<1)G.reveal[d]=Math.min(1,G.reveal[d]+dt/3);}
   for(const k in pressed)delete pressed[k];
   updateCamera(sim?dt:0.0001);introCam(dt);updLight();updWeather(sim?dt:0);applyNight(sim?dt:.016);

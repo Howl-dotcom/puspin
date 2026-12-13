@@ -96,7 +96,7 @@ function jobWeather(region){if(WX.rain>.3){const s=sidewalkSpot(region,18,70);if
 const TEMPLATES={heist:jobHeist,ride:jobRide,rescue:jobRescue,rat:jobRat,deliver:jobDeliver,weather:jobWeather};
 function spawnJob(){const live=JOBS.filter(j=>!j.done);if(live.length>=3)return;const kinds=new Set(live.map(j=>j.kind));
   const reg=distOf(P.pos.x,P.pos.z);const region=G.unlocked[reg]&&rnd()<.8?reg:undefined;
-  const W=[['heist',3],['ride',VEHS.some(v=>['jeepney','minibus','bus'].includes(v.type)&&Math.hypot(v.pos.x-P.pos.x,v.pos.z-P.pos.z)<100)?2:0],['rescue',FLOOD.level>.25?5:2],['rat',2],['deliver',2],['weather',WX.rain>.3?5:(WX.rain<.08&&WX.cloud<.3?1.2:0)]]
+  const W=[['heist',3],['snack',G.unlocked[0]&&distOf(P.pos.x,P.pos.z)===0?2.2:0],['gulo',distOf(P.pos.x,P.pos.z)===0?2:0],['prank',1.6],['escape',G.wanted<2?1.1:0],['ride',VEHS.some(v=>['jeepney','minibus','bus'].includes(v.type)&&Math.hypot(v.pos.x-P.pos.x,v.pos.z-P.pos.z)<100)?2:0],['rescue',FLOOD.level>.25?5:2],['rat',2],['deliver',2],['weather',WX.rain>.3?5:(WX.rain<.08&&WX.cloud<.3?1.2:0)]]
     .filter(([k,w])=>w>0&&!kinds.has(k)&&!(k==='weather'&&(kinds.has('shelter')||kinds.has('hoodnap')))&&!(k==='rescue'&&kinds.has('rescue')));
   let tot=W.reduce((a,b)=>a+b[1],0),r=rnd()*tot;for(const [k,w] of W){r-=w;if(r<=0){TEMPLATES[k](region);return;}}}
 function updJobs(dt){jobSpawnT-=dt;if(jobSpawnT<=0){jobSpawnT=rr(6,11);spawnJob();}

@@ -6,7 +6,7 @@ function interactables(){const L=[];const p=P.pos;const hd=(x,z)=>Math.hypot(p.x
   if(G.unlocked[1]&&!QI('b2').done&&p.y>.6&&hd(croissant.position.x,croissant.position.z)<.9)L.push({k:'E',label:'SWIPE CROISSANT',d:hd(croissant.position.x,croissant.position.z),act:()=>stealFrom(waiter,'b2','croissant')});
   if(G.unlocked[2]&&!QI('m1').done&&p.y>.8&&hd(vendorJJ.look.x,vendorJJ.look.z)<1.1)L.push({k:'E',label:'SWIPE CHICKEN',d:hd(vendorJJ.look.x,vendorJJ.look.z),act:()=>stealFrom(vendorJJ,'m1','chicken')});
   for(const c of cups)if(!c.down&&hd(c.g.position.x,c.g.position.z)<1.1&&p.y>.2&&p.y<1.6)L.push({k:'E',label:'SWAT ICED COFFEE',d:hd(c.g.position.x,c.g.position.z),act:()=>knockCup(c)});
-  jobInteractables(L);L.sort((a,b)=>a.d-b.d);return L;}
+  jobInteractables(L);chaosInteractables(L);L.sort((a,b)=>a.d-b.d);return L;}
 function onSunSpot(){return Math.hypot(P.pos.x+10.4,P.pos.z+2.5)<.8&&P.pos.y>1.2&&P.pos.y<1.6;}
 function onHari(){const p=legacyOf(P.pos);return p.x>169.2&&p.x<172.1&&p.z>-12.6&&p.z<-9.9&&p.y>14.1;}
 function nearPed(){return peds.some(p=>p.pos.distanceTo(P.pos)<3.5);}

@@ -12,16 +12,16 @@ Pillars (from the design brainstorm, 2026-12-13):
 
 ---
 
-## v0.4: Gulo sa Kalye (Chaos & Wanted) ⬅ next
-- [ ] **Steal food:** fishball cart, pandesal from the bakery, lechon at the karinderya, tuyo from the sari-sari store
-- [ ] **Knock things over:** physics props (cups, plates, plant pots, sari-sari displays, monobloc chairs) with sounds and reactions
-- [ ] **Wanted meter (Hoy, Pusa!):** 1–5 paw heat. Tinderas yell and chase, then barangay tanods with walis, then guard dogs
-- [ ] **Lose the heat:** hide under jeepneys, in boxes, on rooftops, or in the crowd; heat cools when unseen
-- [ ] **Pranks:** sit on a laptop at a BGC café, trip a jogger, steal a slipper, photobomb a selfie
-- [ ] NPC reactions in Taglish ("Hoy pusa! Akin 'yan!", "Ay, ang cute… TEKA, YUNG ULAM KO!")
-- [ ] Chaos street jobs that use these systems ("Steal 3 fishballs without getting caught")
+## v0.4: Gulo sa Kalye (Chaos & Wanted) ✅ shipped in v0.4.0
+- [x] **Steal food:** fishball cart, pandesal stall, lechon at the karinderya, tuyo from the sari-sari store
+- [x] **Knock things over:** physics props (cups, plates, plant pots, sari-sari displays, monobloc chairs) with sounds and reactions
+- [x] **Wanted meter (Hoy, Pusa!):** 1–5 paw heat. Tinderas yell and chase, then barangay tanods with walis, then guard dogs
+- [x] **Lose the heat:** kahon boxes, rooftops, alleys, crowds (hiding under jeepneys: later)
+- [x] **Pranks:** sit on a laptop (Ayala café), trip a jogger, steal a slipper, photobomb a selfie
+- [x] NPC reactions in Taglish ("Hoy pusa! Akin 'yan!", "Ay, ang cute… TEKA, YUNG ULAM KO!")
+- [x] Chaos street jobs that use these systems ("Steal 3 fishballs without getting caught")
 
-## v0.4.x: Plays everywhere
+## v0.4.x: Plays everywhere ⬅ next
 - [ ] **Touch controls:** virtual joystick, jump/swipe/meow buttons, swipe-to-orbit camera
 - [ ] **Performance mode** for low-end laptops and phones: auto quality, fewer lights and shadows, lower resolution, traffic limit
 - [ ] Faster loading: compress models (meshopt/KTX2) and load per district
@@ -74,3 +74,4 @@ Pillars (from the design brainstorm, 2026-12-13):
 - [x] v0.1: Real-map Taguig/BGC/Makati, traffic, weather and flooding, street jobs, real jeepney/tricycle/cat models
 - [x] v0.2: Loading screen, logo, title menu, story/controls/options/credits panels
 - [x] v0.3: GTA-style switch intro with five random opening scenes
+- [x] v0.4: Gulo sa Kalye: food stealing, knockable props, 5-paw wanted with tanods and askals, kahon hiding, pranks, Taglish barks

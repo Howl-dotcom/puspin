@@ -39,6 +39,7 @@ All files in `src/js/` share **one scope** (they are joined into one block), so 
 | 30-realism | night lighting, storefronts, contact shadows |
 | 31-menu | title menu, panels, options |
 | 32-intro | GTA-style sky-drop intro + random opening scenes (add new scenes to `SCENES`) |
+| 33-chaos | food stealing, knockable props, wanted escalation (tanods/askals), kahon hiding, pranks, Taglish barks, chaos jobs |
 
 ## Build
 
