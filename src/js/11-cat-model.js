@@ -21,12 +21,13 @@ const P={pos:new V3(-32,0,0),vel:new V3(),yaw:Math.PI/2,onGround:true,gKind:'gro
 const HW=.2,HH=.5;
 function ovl(c,p){return c.on&&p.x+HW>c.min.x&&p.x-HW<c.max.x&&p.z+HW>c.min.z&&p.z-HW<c.max.z&&p.y+HH>c.min.y&&p.y<c.max.y;}
 function physics(dt){
+  if(pkMantleStep(dt))return;
   const p=P.pos;
   // X
   p.x+=P.vel.x*dt;
-  for(const c of colliders)if(ovl(c,p)){if(c.max.y-p.y<.3&&P.onGround){p.y=c.max.y;}else if(P.vel.x>0||(p.x<(c.min.x+c.max.x)/2&&P.vel.x===0))p.x=c.min.x-HW-1e-4;else p.x=c.max.x+HW+1e-4;}
+  for(const c of colliders)if(ovl(c,p)){if(c.max.y-p.y<.3&&P.onGround){p.y=c.max.y;}else if(P.vel.x>0||(p.x<(c.min.x+c.max.x)/2&&P.vel.x===0)){p.x=c.min.x-HW-1e-4;pkHit(c,-1,0);}else{p.x=c.max.x+HW+1e-4;pkHit(c,1,0);}}
   p.z+=P.vel.z*dt;
-  for(const c of colliders)if(ovl(c,p)){if(c.max.y-p.y<.3&&P.onGround){p.y=c.max.y;}else if(P.vel.z>0||(p.z<(c.min.z+c.max.z)/2&&P.vel.z===0))p.z=c.min.z-HW-1e-4;else p.z=c.max.z+HW+1e-4;}
+  for(const c of colliders)if(ovl(c,p)){if(c.max.y-p.y<.3&&P.onGround){p.y=c.max.y;}else if(P.vel.z>0||(p.z<(c.min.z+c.max.z)/2&&P.vel.z===0)){p.z=c.min.z-HW-1e-4;pkHit(c,0,-1);}else{p.z=c.max.z+HW+1e-4;pkHit(c,0,1);}}
   lineWallPush(p,HW);
   const py=p.y;P.vel.y-=22*dt;if(P.vel.y<-24)P.vel.y=-24;p.y+=P.vel.y*dt;
   const wasGround=P.onGround;P.onGround=false;
@@ -34,5 +35,5 @@ function physics(dt){
   for(const c of colliders)if(ovl(c,p)){if(P.vel.y<=0&&py>=c.max.y-.06){p.y=c.max.y;land(P.vel.y,c.kind);}else if(P.vel.y>0){p.y=c.min.y-HH-1e-3;P.vel.y=0;}else{p.y=c.max.y;land(P.vel.y,c.kind);}}
   if(P.onGround){P.coyote=.12;}else P.coyote-=dt;
 }
-function land(vy,kind){if(!P.onGround&&vy<-5){if(kind==='yero'||kind==='gate')sfx.clang();else if(vy<-7)sfx.land();}P.onGround=true;P.gKind=kind;P.vel.y=0;}
+function land(vy,kind){if(!P.onGround)pkLand(vy);if(!P.onGround&&vy<-5){if(kind==='yero'||kind==='gate')sfx.clang();else if(vy<-7)sfx.land();}P.onGround=true;P.gKind=kind;P.vel.y=0;}
 

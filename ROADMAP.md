@@ -30,13 +30,14 @@ Pillars (from the design brainstorm, 2026-12-13):
 - [x] ElevenLabs sound effects, ambience, three music tracks and Taglish NPC voices
 - [ ] Voice packs for Aling Tess, Kuya Jun, Kuya Dodong and Kuya Ben
 
-## v0.5: Parkour ⬅ next
-- [ ] Climb fences, poles, walls and gates; ledge grab and wall jump
-- [ ] Rooftop routes across Embo (yero roofs, water tanks, sampayan lines)
-- [ ] **Races** against rival cats between checkpoints
-- [ ] Fall/landing animation polish
+## v0.5: Parkour ✅ shipped in v0.5.0
+- [x] Climb fences, poles, walls and gates; ledge grab and wall jump
+- [x] Rooftop route across Embo (yero roofs, water tanks, sampayan line)
+- [x] **Race** against a rival cat (Kidlat) between checkpoints
+- [x] Fall/landing animation polish
+- [ ] More rooftop routes and rival races in BGC and Makati
 
-## v0.6: Story Chapter 1: Embo
+## v0.6: Story Chapter 1: Embo ⬅ next
 - [ ] Opening cutscene and chapter structure for "Rise to Hari ng Metro"
 - [ ] **Embo district boss cat** and their crew
 - [ ] **Contests:** staring & hissing duel (timing minigame), cartoon swipe brawl (dodge + swipe), steal-the-prize (grab the fish and run home)
@@ -78,6 +79,7 @@ Pillars (from the design brainstorm, 2026-12-13):
 - [x] v0.1: Real-map Taguig/BGC/Makati, traffic, weather and flooding, street jobs, real jeepney/tricycle/cat models
 - [x] v0.2: Loading screen, logo, title menu, story/controls/options/credits panels
 - [x] v0.3: GTA-style switch intro with five random opening scenes
+- [x] v0.5: Parkour: climbing, ledge grab, wall jump, landing polish, Embo rooftop route, race vs Kidlat
 - [x] v0.4.2: ElevenLabs audio: SFX, ambience, music, Taglish NPC voices, volume sliders
 - [x] v0.4.1: Touch controls, quality presets with auto-downgrade, compact phone layouts
 - [x] v0.4: Gulo sa Kalye: food stealing, knockable props, 5-paw wanted with tanods and askals, kahon hiding, pranks, Taglish barks

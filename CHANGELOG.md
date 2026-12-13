@@ -2,7 +2,18 @@
 
 All notable changes to Puspin. Versions follow `0.MINOR.PATCH` during early access.
 
-## [0.4.2] - 2026-12-13 · Tunog ng Kalye
+## [0.5.0] - 2026-12-13 · Parkour
+### Added
+- **Climbing:** jump at a wall, gate, pole, tree or stall and hold toward it to scramble up (grip stamina, then you slide)
+- **Ledge grab + mantle:** within reach of a top edge the cat pulls itself up automatically
+- **Wall jump:** SPACE while on a wall kicks off it; chain between walls
+- **Landing polish:** squash on impact, dust puffs, a roll when landing at a sprint, a short stumble after big drops
+- **Embo rooftop route** along the south row: planks between yero roofs, a sampayan line to tightrope (with laundry), water tanks on hollow-block stands
+- **Race vs Kidlat**, a tuxedo rival cat: 6 rings from the street to the last water tank. First win: +15 tansan and +1 Taguig Street Rep; rematches are faster
+- Race HUD (countdown, timer, checkpoint count); PARKOUR section in How to Play
+- `tests/parkour_test.py` (climb, wall jump, rope, tank, both race outcomes, landings)
+
+ - 2026-12-13 · Tunog ng Kalye
 ### Added
 - **Real audio made with ElevenLabs** (71 clips, inlined and decoded in memory, CSP-safe)
   - Cat: meow, loud meow, purr, hiss (when shooed or busted), munching, pounce

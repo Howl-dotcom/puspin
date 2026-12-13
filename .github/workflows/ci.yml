@@ -13,3 +13,5 @@ jobs:
       - run: pip install playwright && python -m playwright install --with-deps chromium
       - run: python build.py
       - run: python tests/smoke.py
+      - run: python tests/audio_test.py
+      - run: python tests/parkour_test.py

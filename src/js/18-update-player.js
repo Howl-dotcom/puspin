@@ -18,6 +18,7 @@ function updatePlayer(dt){
     const tx=moving?mx*top:0,tz=moving?mz*top:0;
     P.vel.x+=clamp(tx-P.vel.x,-acc*dt,acc*dt);P.vel.z+=clamp(tz-P.vel.z,-acc*dt,acc*dt);
     if(moving)P.yaw=lerpAng(P.yaw,Math.atan2(mx,mz),1-Math.pow(.0001,dt));}
+  pkPre(dt,mx,mz,moving);
   if(P.jumpBuf>0&&P.coyote>0&&!P.napping&&P.stun<=0){if(!tryLeap()){P.vel.y=WATER.deep?6.6:8.6;sfx.jump();}P.coyote=0;P.jumpBuf=0;P.onGround=false;}
   physics(dt);
   P.speed=Math.hypot(P.vel.x,P.vel.z);
@@ -46,6 +47,6 @@ function animateCat(dt){
   c.ears.forEach((e,i)=>{e.rotation.x=(Math.sin(t*.8+i*2.1)>.92?Math.sin(t*30)*.18:0)+nk*.4;});
   c.tail.forEach((s,i)=>{const up=i===0?(run?.5:1.05):(run?.08:-.13);s.rotation.x=lerp(up+Math.sin(t*2+i*.6)*.04,i===0?.15:.04,nk);
     s.rotation.y=lerp(Math.sin(t*1.5-i*.55)*(.08+.04*i)*(1-.6*sp),i===0?1.3:.4,nk);});
-  poseCatSkinPlayer(t,sp,run,nk,look,dt);
+  poseCatSkinPlayer(t,sp,run,nk,look,dt);pkAnim(dt);
   if(P.swipeT>0)P.swipeT-=dt;if(P.meowT>0)P.meowT-=dt;
 }

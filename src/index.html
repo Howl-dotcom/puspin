@@ -268,6 +268,7 @@ kbd.w{min-width:64px}
 .cr small{font:9px "Press Start 2P",monospace;color:var(--cyan);opacity:.8;margin-bottom:6px;letter-spacing:.05em}
 .cr b{font-size:16px}
 .vol-box{display:flex;flex-direction:column;gap:6px;width:100%;margin-top:6px}.vol-row{display:grid;grid-template-columns:110px 1fr 34px;align-items:center;gap:10px;font-size:13px;opacity:.9}.vol-row input{width:100%;accent-color:#ffb22e}.vol-row b{text-align:right;font-variant-numeric:tabular-nums}
+#raceHud{position:fixed;top:72px;left:50%;transform:translateX(-50%);display:none;gap:14px;align-items:center;padding:8px 18px;border-radius:14px;background:rgba(18,10,28,.82);border:2px solid #ffd400;color:#fff4e8;font-family:"Pixelify Sans",monospace;font-size:15px;z-index:30;pointer-events:none}#raceHud.on{display:flex}#raceHud b{font-size:26px;color:#ffd400}#raceHud b.cd{font-size:56px;padding:4px 18px}body.menu #raceHud,body.ovl #raceHud{display:none}
 .op-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
 .op-col{flex-direction:column;align-items:flex-start;gap:10px}
 .op-btn,.op-seg button{font:10px "Press Start 2P",monospace;padding:9px 12px;background:rgba(255,255,255,.08);color:#fff4e8;border:1px solid rgba(255,255,255,.18);cursor:pointer}
@@ -430,6 +431,14 @@ body.menu #hud,body.menu #mmc,body.menu .qb,body.menu #toast{opacity:0!important
       <li><b>Wanted paws</b> · get seen and the heat rises: 3 paws brings the tanods, 5 lets the askals loose.</li>
       <li><b>Lose the heat</b> · hide in a <b>KAHON</b>, get up on a roof, duck into an alley or blend into a crowd.</li>
       <li><b>Pranks</b> · steal Totoy's tsinelas, photobomb a selfie, trip a jogger, sit on a laptop.</li>
+    </ul>
+    <h3 class="px">PARKOUR</h3>
+    <ul class="tm-list">
+      <li><b>Climb</b> · jump at a wall, gate or pole and keep holding toward it to scramble up. Your grip runs out on tall walls.</li>
+      <li><b>Ledge grab</b> · get close to the top and the cat pulls itself up on its own.</li>
+      <li><b>Wall jump</b> · press <kbd>SPACE</kbd> while on a wall to kick off it.</li>
+      <li><b>Rooftop route</b> · Embo's south row is one long run: yero roofs, planks, a sampayan line to tightrope and water tanks.</li>
+      <li><b>Race Kidlat</b> · the tuxedo cat on the street by the first house. Hit every ring and beat him to the water tank.</li>
     </ul>
     <p class="tm-note">Watch the sky: <b>Habagat</b> rain wets the streets and a <b>Bagyo</b> floods the esteros. Stay on high ground.</p>
   </section>
