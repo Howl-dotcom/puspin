@@ -2,6 +2,15 @@
 
 All notable changes to Puspin. Versions follow `0.MINOR.PATCH` during early access.
 
+## [0.3.0] - 2026-12-13
+### Added
+- GTA-style "switch" intro when you press Play: the camera drops from the sky onto Puspin in three thumps, then lands on a random scene
+- Five intro scenes: Siesta Interrupted (a jeepney horn wakes you, then a yawn and stretch), Nature Calls (poop, turn and scratch, stink lines),
+  Dumpster Diving (rear up into a trash bin, come out with a fish bone), Self-Care Muna (paw licking, then a look at the camera),
+  Pasaway (knock a coffee cup off a crate, three swipes)
+- New cat poses: sit, groom, squat, stretch/yawn, rear up; blended on top of the normal animation
+- The same scene never plays twice in a row; any movement key skips straight to gameplay
+
 ## [0.2.1] - 2026-12-13
 ### Changed
 - Loading screen studio credit now reads "Howl's Development presents"

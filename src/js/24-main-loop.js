@@ -6,7 +6,7 @@ function step(dt){const t=G.time;
   if(sim){G.time+=dt;G.clock+=dt/3;updatePlayer(dt);updateNPCs(dt);updFlood(dt);updTraffic(dt);updJobs(dt);updateObjects(dt);updateWanted(dt);updParts(dt);}
   else if(G.overlay==='map'){for(let d=1;d<3;d++)if(G.revealAnim[d]>0&&G.reveal[d]<1)G.reveal[d]=Math.min(1,G.reveal[d]+dt/3);}
   for(const k in pressed)delete pressed[k];
-  updateCamera(sim?dt:0.0001);updLight();updWeather(sim?dt:0);applyNight(sim?dt:.016);
+  updateCamera(sim?dt:0.0001);introCam(dt);updLight();updWeather(sim?dt:0);applyNight(sim?dt:.016);
   if(!G.paused){pumpToast(dt);pumpBanner(dt);updHUD(dt);drawMinimap(performance.now()/1000);}
   drawWorldMap(performance.now()/1000);}
 const DUSTN=420,dustG=new THREE.BufferGeometry(),dustP=new Float32Array(DUSTN*3),dustV=[];
@@ -22,6 +22,6 @@ CAM.tgt.set(P.pos.x,P.pos.y+.55,P.pos.z);
 requestAnimationFrame(frame);
 $('load').textContent='Ready. Press PLAY (sound on).';
 $('go').addEventListener('click',()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();$('start').classList.add('hidden');G.paused=false;G.started=true;G.lastProg=G.time;
-  setTimeout(()=>toast('Welcome to Embo, Puspin! Street jobs pop up around you based on the weather, traffic and who is around. Finish 3 in a district to earn the Street Rep that opens the next checkpoint. [J] = live job board.'),900);sfx.meow(1.1);});
+  setTimeout(()=>toast('Welcome to Embo, Puspin! Street jobs pop up around you based on the weather, traffic and who is around. Finish 3 in a district to earn the Street Rep that opens the next checkpoint. [J] = live job board.'),7200);sfx.meow(1.1);});
 window.__game={keys,pressed,G,P,Q,step,render,tp,debug,openOverlay,closeOverlay,unlockDistrict,addProg,CAM};
 

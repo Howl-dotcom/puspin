@@ -13,7 +13,7 @@ skinify(cat);cat.mouthHold=new THREE.Group();cat.g.add(cat.mouthHold);
 const _mh=new THREE.Vector3();
 function poseCatSkinPlayer(t,sp,run,nk,look,dt){const c=cat;if(!c.skin)return;const s=c.st;
   s.t=t;s.phase=P.phase;s.sp=sp;s.run=run;s.air=!P.onGround;s.vy=P.vel.y;s.nap=nk;s.swipe=P.swipeT>0?1-P.swipeT/.35:0;s.meow=P.meowT>0;s.look=look/.4;s.yaw=P.yaw;
-  poseSkinCat(c.skin.B,c.skin.R,s,dt);c.skin.m.position.y=s.yOff;
+  poseSkinCat(c.skin.B,c.skin.R,s,dt);c.skin.m.position.y=s.yOff;introPose(c.skin.B,c.skin.R,c.skin.m);
   const mo=c.skin.B.Mouth;if(mo){mo.getWorldPosition(_mh);c.g.worldToLocal(_mh);c.mouthHold.position.copy(_mh);}}
 
 

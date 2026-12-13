@@ -25,6 +25,7 @@ All files in `src/js/` share **one scope** (they are joined into one block), so 
 
 | File | System |
 |---|---|
+| 00-boot | loading screen: progress tracking, tips, press any key |
 | 00-glb-loader | CSP-safe .glb loader (decodes textures in memory) |
 | 01-core … 03-materials | renderer, post-processing, textures, materials |
 | 04-map-data … 06-city | real-map polylines, districts, roads/highways/river, procedural city |
@@ -36,6 +37,8 @@ All files in `src/js/` share **one scope** (they are joined into one block), so 
 | 27-kenney-assets, 28-vehicle-models | Kenney kit placement, jeepney/tricycle models |
 | 29-street-jobs | vehicle leap/ride, dynamic street jobs |
 | 30-realism | night lighting, storefronts, contact shadows |
+| 31-menu | title menu, panels, options |
+| 32-intro | GTA-style sky-drop intro + random opening scenes (add new scenes to `SCENES`) |
 
 ## Build
 
