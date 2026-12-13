@@ -21,12 +21,12 @@ Pillars (from the design brainstorm, 2026-12-13):
 - [x] NPC reactions in Taglish ("Hoy pusa! Akin 'yan!", "Ay, ang cute… TEKA, YUNG ULAM KO!")
 - [x] Chaos street jobs that use these systems ("Steal 3 fishballs without getting caught")
 
-## v0.4.x: Plays everywhere ⬅ next
-- [ ] **Touch controls:** virtual joystick, jump/swipe/meow buttons, swipe-to-orbit camera
-- [ ] **Performance mode** for low-end laptops and phones: auto quality, fewer lights and shadows, lower resolution, traffic limit
-- [ ] Faster loading: compress models (meshopt/KTX2) and load per district
+## v0.4.x: Plays everywhere ✅ shipped in v0.4.1
+- [x] **Touch controls:** virtual joystick, jump/swipe/meow buttons, swipe-to-orbit camera, pinch zoom
+- [x] **Performance mode** for low-end laptops and phones: auto quality, fewer lights and shadows, lower resolution, shorter draw distance
+- [ ] Faster loading: compress models (meshopt/KTX2) and load per district (moved to a later patch)
 
-## v0.5: Parkour
+## v0.5: Parkour ⬅ next
 - [ ] Climb fences, poles, walls and gates; ledge grab and wall jump
 - [ ] Rooftop routes across Embo (yero roofs, water tanks, sampayan lines)
 - [ ] **Races** against rival cats between checkpoints
@@ -74,4 +74,5 @@ Pillars (from the design brainstorm, 2026-12-13):
 - [x] v0.1: Real-map Taguig/BGC/Makati, traffic, weather and flooding, street jobs, real jeepney/tricycle/cat models
 - [x] v0.2: Loading screen, logo, title menu, story/controls/options/credits panels
 - [x] v0.3: GTA-style switch intro with five random opening scenes
+- [x] v0.4.1: Touch controls, quality presets with auto-downgrade, compact phone layouts
 - [x] v0.4: Gulo sa Kalye: food stealing, knockable props, 5-paw wanted with tanods and askals, kahon hiding, pranks, Taglish barks

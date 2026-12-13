@@ -22,8 +22,8 @@ addEventListener('keydown',e=>{if(!MENU.active||G.started)return;const c=e.code;
 // ---- options panel mirrors the pause-menu settings
 const opPx=$('opPx');pxBtns.forEach(b=>{const o=document.createElement('button');o.textContent=b.textContent;o.dataset.pxp=b.dataset.px;
   o.addEventListener('click',()=>{setPx(+b.dataset.px);uiSound('ok');syncOpts();});opPx.appendChild(o);});
-document.querySelectorAll('.op-btn').forEach(o=>o.addEventListener('click',()=>{$(o.dataset.proxy).click();uiSound('ok');syncOpts();}));
-function syncOpts(){document.querySelectorAll('.op-btn').forEach(o=>{o.textContent=$(o.dataset.proxy).textContent.split(':').pop().trim().toUpperCase();});
+document.querySelectorAll('.op-btn[data-proxy]').forEach(o=>o.addEventListener('click',()=>{$(o.dataset.proxy).click();uiSound('ok');syncOpts();}));
+function syncOpts(){document.querySelectorAll('.op-btn[data-proxy]').forEach(o=>{o.textContent=$(o.dataset.proxy).textContent.split(':').pop().trim().toUpperCase();});
   opPx.querySelectorAll('button').forEach(o=>o.classList.toggle('on',+o.dataset.pxp===RT_H));}
 // ---- slow cinematic orbit of the street behind the menu
 (function menuCam(){let last=performance.now();(function f(now){requestAnimationFrame(f);const dt=Math.min(.1,(now-last)/1000);last=now;

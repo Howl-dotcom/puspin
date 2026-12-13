@@ -1,7 +1,7 @@
 // ================= UPDATE: PLAYER =================
 function updatePlayer(dt){
   if(pressed.Space)P.jumpBuf=.15;else P.jumpBuf-=dt;
-  let ix=0,iz=0;if(keys.KeyW||keys.ArrowUp)iz+=1;if(keys.KeyS||keys.ArrowDown)iz-=1;if(keys.KeyA||keys.ArrowLeft)ix-=1;if(keys.KeyD||keys.ArrowRight)ix+=1;
+  let ix=0,iz=0;if(keys.KeyW||keys.ArrowUp)iz+=1;if(keys.KeyS||keys.ArrowDown)iz-=1;if(keys.KeyA||keys.ArrowLeft)ix-=1;if(keys.KeyD||keys.ArrowRight)ix+=1;if(TOUCH.active&&TOUCH.mag>.12){ix=TOUCH.ix;iz=TOUCH.iz;}
   const moving=(ix||iz)&&P.stun<=0;
   if(moving&&P.napping){P.napping=false;}
   if(moving)P.napHold=0;
@@ -11,7 +11,7 @@ function updatePlayer(dt){
   else if(!keys.KeyF)P.napHold=Math.max(0,P.napHold-dt*3);
   P.sprint=keys.ShiftLeft||keys.ShiftRight;
   const fx=-Math.sin(CAM.yaw),fz=-Math.cos(CAM.yaw),rx=Math.cos(CAM.yaw),rz=-Math.sin(CAM.yaw);
-  let mx=fx*iz+rx*ix,mz=fz*iz+rz*ix;const ml=Math.hypot(mx,mz);if(ml>0){mx/=ml;mz/=ml;}
+  let mx=fx*iz+rx*ix,mz=fz*iz+rz*ix;const ml=Math.hypot(mx,mz);if(ml>0){mx/=ml;mz/=ml;}if(TOUCH.active){const k=Math.min(1,.3+TOUCH.mag*.85);mx*=k;mz*=k;}
   const top=(P.napping||P.napHold>.2?0:(P.sprint?7.5:3.2))*WATER.mul;
   const acc=P.onGround?18:7;
   if(P.stun>0){P.stun-=dt;}else if(P.leapT>0){P.leapT-=dt;}else{

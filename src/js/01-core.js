@@ -40,7 +40,7 @@ const postMat=SM({t:{value:null},b:{value:null},res:{value:new THREE.Vector2(960
 function fsPass(mat,target){FSQ.material=mat;renderer.setRenderTarget(target);renderer.render(fsScene,postCam);}
 function resize(){
   const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);
-  const H=RT_H||h;rtW=Math.max(200,Math.round(H*w/h));
+  const H=RT_H||Math.max(240,Math.round(h*(window.__qscale||1)));rtW=Math.max(200,Math.round(H*w/h));
   [rt,bA,bB].forEach(x=>x&&x.dispose());
   rt=new THREE.WebGLRenderTarget(rtW,H,{minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter,wrapS:THREE.ClampToEdgeWrapping,wrapT:THREE.ClampToEdgeWrapping,generateMipmaps:false,type:HDRT});
   const bo={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,type:HDRT,depthBuffer:false,generateMipmaps:false};

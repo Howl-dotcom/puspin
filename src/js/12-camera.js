@@ -12,6 +12,6 @@ function updateCamera(dt){
 let drag=null;
 canvas.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,m:0};canvas.setPointerCapture(e.pointerId);});
 canvas.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;CAM.yaw-=dx*.006;CAM.pitch=clamp(CAM.pitch+dy*.004,-.15,1.2);});
-canvas.addEventListener('pointerup',e=>{if(drag&&drag.m<6&&e.button===0)pressed.KeyE=true;drag=null;});
+canvas.addEventListener('pointerup',e=>{if(drag&&drag.m<6&&e.button===0&&!(e.pointerType==='touch'&&document.body.classList.contains('touch')))pressed.KeyE=true;drag=null;});
 canvas.addEventListener('wheel',e=>{CAM.dist=clamp(CAM.dist+e.deltaY*.004,1.3,8);e.preventDefault();},{passive:false});
 

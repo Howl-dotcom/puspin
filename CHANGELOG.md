@@ -2,6 +2,20 @@
 
 All notable changes to Puspin. Versions follow `0.MINOR.PATCH` during early access.
 
+## [0.4.1] - 2026-12-13 · Plays everywhere
+### Added
+- **Touch controls** (auto-detected on phones and tablets, or force ON/OFF in Options): floating joystick on the left with analog speed,
+  JUMP / context action (shows SNATCH, SWAT, EAT, HIDE…) / MEOW / ZOOMIES toggle / NAP hold buttons on the right,
+  JOBS / MAP / pause / fullscreen bar on top, drag to orbit the camera, pinch to zoom
+- "Rotate your phone" prompt in portrait (with Play anyway)
+- **Graphics quality presets:** AUTO / LOW / MEDIUM / HIGH (render scale, shadows, bloom, number of street lights, draw distance)
+- **Auto quality** picks a level from the device and drops it automatically if the game runs under ~26 FPS
+- Optional FPS counter; quality and touch settings also in the pause menu; all settings remembered
+- Compact layouts for short landscape screens (HUD, loading screen, title menu, pause menu)
+
+### Fixed
+- Tapping the 3D view on a phone no longer triggers a swipe (it orbits the camera)
+
 ## [0.4.0] - 2026-12-13 · Gulo sa Kalye
 ### Added
 - **Steal food** from new tinderas: Lechon at Aling Tess's karinderya, Tuyo at Aling Nena's sari-sari store, Pandesal at Kuya Jun's stall, Fishball at Kuya Ben's cart.

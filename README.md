@@ -8,6 +8,7 @@ Built with three.js (r128) as a single self-contained HTML page: no install, run
 ## Play
 
 - **Web:** _(deployment link)_
+- **Phones/tablets:** touch controls turn on automatically (landscape recommended)
 - **Controls:** WASD move · Shift zoomies · Space jump / leap onto vehicles · E swipe · V meow · F nap · J quests · M map · Esc pause
 
 ## Project layout
@@ -39,6 +40,7 @@ All files in `src/js/` share **one scope** (they are joined into one block), so 
 | 30-realism | night lighting, storefronts, contact shadows |
 | 31-menu | title menu, panels, options |
 | 32-intro | GTA-style sky-drop intro + random opening scenes (add new scenes to `SCENES`) |
+| 34-touch-quality | touch controls (joystick, buttons, pinch), graphics quality presets + auto-downgrade, FPS counter |
 | 33-chaos | food stealing, knockable props, wanted escalation (tanods/askals), kahon hiding, pranks, Taglish barks, chaos jobs |
 
 ## Build
