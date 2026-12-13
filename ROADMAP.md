@@ -26,6 +26,10 @@ Pillars (from the design brainstorm, 2026-12-13):
 - [x] **Performance mode** for low-end laptops and phones: auto quality, fewer lights and shadows, lower resolution, shorter draw distance
 - [ ] Faster loading: compress models (meshopt/KTX2) and load per district (moved to a later patch)
 
+## v0.4.2: Tunog ng Kalye ✅ shipped
+- [x] ElevenLabs sound effects, ambience, three music tracks and Taglish NPC voices
+- [ ] Voice packs for Aling Tess, Kuya Jun, Kuya Dodong and Kuya Ben
+
 ## v0.5: Parkour ⬅ next
 - [ ] Climb fences, poles, walls and gates; ledge grab and wall jump
 - [ ] Rooftop routes across Embo (yero roofs, water tanks, sampayan lines)
@@ -74,5 +78,6 @@ Pillars (from the design brainstorm, 2026-12-13):
 - [x] v0.1: Real-map Taguig/BGC/Makati, traffic, weather and flooding, street jobs, real jeepney/tricycle/cat models
 - [x] v0.2: Loading screen, logo, title menu, story/controls/options/credits panels
 - [x] v0.3: GTA-style switch intro with five random opening scenes
+- [x] v0.4.2: ElevenLabs audio: SFX, ambience, music, Taglish NPC voices, volume sliders
 - [x] v0.4.1: Touch controls, quality presets with auto-downgrade, compact phone layouts
 - [x] v0.4: Gulo sa Kalye: food stealing, knockable props, 5-paw wanted with tanods and askals, kahon hiding, pranks, Taglish barks

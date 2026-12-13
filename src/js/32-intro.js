@@ -94,7 +94,7 @@ const SCENES=[
 function startIntro(){let last='';try{last=localStorage.getItem('puspin-intro')||'';}catch(e){}
   const pool=SCENES.filter(s=>s.id!==last),sc=(window.__introForce&&SCENES.find(s=>s.id===window.__introForce))||pool[(Math.random()*pool.length)|0];try{localStorage.setItem('puspin-intro',sc.id);}catch(e){}
   Object.assign(INTRO,{on:true,phase:'sky',t:0,sc,w:0,wT:0,pose:null,camW:1,ev:{},cam:null,yaw0:P.yaw});
-  document.body.classList.add('intro');$('swfx').classList.add('on');sc.setup();introCap(sc);
+  document.body.classList.add('intro');$('swfx').classList.add('on');if(sfx.whoosh)sfx.whoosh();sc.setup();introCap(sc);
   CAM.yaw=P.yaw+Math.PI;CAM.pitch=.2;CAM.tgt.set(P.pos.x,P.pos.y+.48,P.pos.z);}
 function introCap(sc){const el=$('introCap');el.querySelector('b').textContent=sc.title;
   const h=Math.floor(G.clock/60)%24,mn=Math.floor(G.clock%60);el.querySelector('small').textContent=`EMBO, TAGUIG · ${String(h).padStart(2,'0')}:${String(mn).padStart(2,'0')}`;}

@@ -2,6 +2,22 @@
 
 All notable changes to Puspin. Versions follow `0.MINOR.PATCH` during early access.
 
+## [0.4.2] - 2026-12-13 · Tunog ng Kalye
+### Added
+- **Real audio made with ElevenLabs** (71 clips, inlined and decoded in memory, CSP-safe)
+  - Cat: meow, loud meow, purr, hiss (when shooed or busted), munching, pounce
+  - Street: jeepney horn, jeepney and tricycle engine loops near traffic, askal bark and growl, plate smash, cans, plastic, pot break,
+    reward jingle, thunder, barangay tanod whistle (at 2+ paws), intro switch whoosh
+  - Ambience: Manila street bed, rain-on-yero loop that follows the weather
+  - **Music:** OPM lo-fi title theme, chill roam loop, slapstick chase track at 3+ paws (crossfades, ducks in menus)
+  - **Taglish voice lines:** Aling Nena, the tanods, Totoy, pedestrians, Sir Paolo (laptop), the BGC jogger and Ate Bea (selfie);
+    voices are positional (distance and left/right) and never talk over themselves. Aling Tess borrows Nena's lines for now
+- Volume sliders for Music, Sound effects and Voices in Options and the pause menu (remembered)
+- `tools/prep_audio.py` splits ElevenLabs voice takes into per-line clips and compresses everything; `tests/audio_test.py`
+
+### Changed
+- Procedural synth sounds remain as fallbacks while samples decode
+
 ## [0.4.1] - 2026-12-13 · Plays everywhere
 ### Added
 - **Touch controls** (auto-detected on phones and tablets, or force ON/OFF in Options): floating joystick on the left with analog speed,

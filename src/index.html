@@ -267,6 +267,7 @@ kbd.w{min-width:64px}
 .cr{display:flex;flex-direction:column;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.08)}
 .cr small{font:9px "Press Start 2P",monospace;color:var(--cyan);opacity:.8;margin-bottom:6px;letter-spacing:.05em}
 .cr b{font-size:16px}
+.vol-box{display:flex;flex-direction:column;gap:6px;width:100%;margin-top:6px}.vol-row{display:grid;grid-template-columns:110px 1fr 34px;align-items:center;gap:10px;font-size:13px;opacity:.9}.vol-row input{width:100%;accent-color:#ffb22e}.vol-row b{text-align:right;font-variant-numeric:tabular-nums}
 .op-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
 .op-col{flex-direction:column;align-items:flex-start;gap:10px}
 .op-btn,.op-seg button{font:10px "Press Start 2P",monospace;padding:9px 12px;background:rgba(255,255,255,.08);color:#fff4e8;border:1px solid rgba(255,255,255,.18);cursor:pointer}
@@ -304,6 +305,8 @@ body.menu #hud,body.menu #mmc,body.menu .qb,body.menu #toast{opacity:0!important
   <div class="g" id="pzQ"></div>
   <h3 class="px">TOUCH CONTROLS</h3>
   <div class="g" id="pzT"></div>
+  <h3 class="px">VOLUME</h3>
+  <div id="pzVol" class="vol-box"></div>
   <h3 class="px">PIXEL SIZE</h3>
   <div class="g" id="pxset"><button class="btn" data-px="240">Chunky (240p)</button><button class="btn" data-px="360">Retro (360p)</button><button class="btn" data-px="540">Soft (540p)</button><button class="btn" data-px="720">Fine (720p)</button><button class="btn" data-px="0">Off · realistic (default)</button></div>
   <h3 class="px">CONTROLS</h3>
@@ -434,6 +437,7 @@ body.menu #hud,body.menu #mmc,body.menu .qb,body.menu #toast{opacity:0!important
   <section class="tm-panel" id="pn-opts" aria-label="Options">
     <h2 class="px">OPTIONS</h2>
     <div class="op-row"><span>Sound</span><button class="op-btn" data-proxy="mute"></button></div>
+    <div class="op-row op-col"><span>Volume</span><div id="opVol" class="vol-box"></div></div>
     <div class="op-row"><span>Bloom &amp; glow</span><button class="op-btn" data-proxy="bloomb"></button></div>
     <div class="op-row op-col"><span>Graphics quality</span><div class="op-seg" id="opQ"></div><small id="opQnow" style="opacity:.55;font-size:12px"></small></div>
     <div class="op-row op-col"><span>Touch controls</span><div class="op-seg" id="opT"></div></div>
@@ -449,7 +453,8 @@ body.menu #hud,body.menu #mmc,body.menu .qb,body.menu #toast{opacity:0!important
     <div class="cr"><small>CALICO CAT MODEL</small><b>sumpitueslag</b> · Sketchfab</div>
     <div class="cr"><small>JEEPNEY &amp; TRICYCLE MODELS</small><b>Community 3D artists</b></div>
     <div class="cr"><small>ENGINE</small><b>three.js</b> (MIT)</div>
-    <div class="cr"><small>MUSIC &amp; SFX</small><b>Procedural Web Audio</b></div>
+    <div class="cr"><small>MUSIC, SOUND EFFECTS &amp; VOICES</small><b>Created with ElevenLabs</b> · elevenlabs.io</div>
+    <div class="cr"><small>EXTRA SFX</small><b>Procedural Web Audio</b></div>
     <p class="tm-note">Map data traced from public street maps of Taguig, BGC and Makati. Made with love for every puspin in Metro Manila. 🐾</p>
   </section>
 
