@@ -1,0 +1,21 @@
+# Uploads the web build to itch.io whenever a version tag (v*) is pushed.
+# Setup once: create the game page on itch.io (Kind: HTML), then add repo secret BUTLER_API_KEY
+# (itch.io > Settings > API keys) and repo variable ITCH_GAME, e.g. "yourname/puspin".
+name: Release to itch.io
+on:
+  push:
+    tags: ['v*']
+jobs:
+  itch:
+    runs-on: ubuntu-latest
+    if: ${{ vars.ITCH_GAME != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 build.py
+      - name: Upload with butler
+        env:
+          BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+        run: |
+          curl -sL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip && chmod +x butler
+          ./butler push dist "${{ vars.ITCH_GAME }}:html5" --userversion "${GITHUB_REF_NAME#v}"

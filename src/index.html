@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%90%88%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puspin: Metro Manila Stray</title>
+<meta name="claude:search" content="A playable 3D pixelated open-world game where you are a Philippine stray cat (Puspin) roaming from a Taguig barangay street through BGC to Makati CBD. Complete missions like stealing fishballs and climbing yero roofs, dodge tanods with a paw wanted level, and use a circular minimap and cloud-covered world map. Low-res PS1-style Three.js graphics with a neon GTA-style HUD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Pixelify+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--glass:rgba(12,8,24,.66);--pink:#ff3ea5;--amber:#ffb22e;--cyan:#2ee6ff;--green:#7dff6a;--ink:#fff4e8;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#140a1c;color:var(--ink);font:16px/1.3 "Pixelify Sans",ui-monospace,monospace;user-select:none;-webkit-user-select:none}
+canvas#gl{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;display:block;touch-action:none}
+.px{font-family:"Press Start 2P",ui-monospace,monospace}
+.glass{background:var(--glass);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<style>
+#hud{position:fixed;inset:0;pointer-events:none;z-index:5}
+#status{position:absolute;top:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+#badge{padding:8px 12px;border-left:4px solid var(--pink);text-align:right}
+#badge .d{font-size:11px;color:var(--cyan);letter-spacing:.5px}
+#badge .t{font-size:20px;font-weight:700;margin-top:4px}
+.wxb{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:12px;font-weight:700;margin-top:6px;letter-spacing:.5px}.wxb svg{width:16px;height:16px}
+#stam{position:absolute;bottom:100px;left:50%;transform:translateX(-50%);width:220px;display:none;font-size:12px;text-align:center}#stam i{display:block;height:8px;margin-top:3px;background:linear-gradient(90deg,#ff3ea5,#2ee6ff);border:1px solid rgba(255,255,255,.4)}
+[data-wx].on{border-color:var(--pink);box-shadow:0 0 10px var(--pink)}
+#badge .t small{font-size:12px;color:var(--amber);margin-left:6px}
+#paws{display:flex;gap:4px;padding:6px 10px}
+#paws svg{width:24px;height:24px;fill:rgba(255,255,255,.14);transition:fill .3s,filter .3s}
+#paws svg.on{fill:var(--pink);filter:drop-shadow(0 0 6px var(--pink))}
+#paws.chase svg.on{animation:pulse .5s infinite alternate}
+@keyframes pulse{to{fill:var(--amber);filter:drop-shadow(0 0 10px var(--amber))}}
+#cash{padding:6px 12px;text-align:right}
+#cash .m{font-size:26px;font-weight:700;color:var(--green);text-shadow:0 0 8px rgba(125,255,106,.6),2px 2px 0 #0a3a10}
+#cash .tr{font-size:14px;color:var(--amber)}
+#zoom{padding:6px 10px;width:180px;display:none}
+#zoom .bar{height:8px;background:rgba(255,255,255,.12);margin-top:4px}
+#zoom .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--pink))}
+#obj{position:absolute;top:14px;left:14px;width:min(330px,calc(100vw - 230px));padding:12px 14px;border-left:4px solid var(--amber);pointer-events:auto;cursor:pointer}
+#obj .k{font-size:10px;letter-spacing:.5px}
+#obj .k.job{color:var(--pink)}#obj .k.main{color:var(--amber)}#obj .k.side{color:var(--cyan)}#obj .k.daily{color:var(--pink)}
+#obj .n{font-size:20px;font-weight:700;margin:6px 0 2px}
+#obj .p{font-size:15px;color:#ffd9ef}
+#obj .row{display:flex;align-items:center;gap:10px;margin-top:8px}
+#arrow{width:34px;height:34px;flex:none;transition:transform .08s linear}
+#dist{font-size:22px;font-weight:700;color:var(--cyan)}
+#obj .h{font-size:12px;opacity:.7;margin-top:6px}
+#pill{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:60vw}
+.pl{padding:8px 14px;border-radius:999px;font-size:15px;font-weight:600;background:var(--glass);border:1px solid rgba(255,255,255,.2);opacity:.55;transition:all .2s}
+.pl b{color:var(--amber);margin-right:6px}
+.pl.hot{opacity:1;border-color:var(--pink);box-shadow:0 0 14px var(--pink);transform:scale(1.06)}
+#napbar{position:absolute;bottom:80px;left:50%;transform:translateX(-50%);width:200px;height:10px;background:rgba(0,0,0,.5);display:none;border:1px solid var(--amber)}
+#napbar i{display:block;height:100%;background:var(--amber);width:0}
+#toast{position:absolute;top:190px;left:14px;width:min(360px,70vw);padding:12px 14px 12px 50px;border-left:4px solid var(--pink);transform:translateX(-120%);transition:transform .45s cubic-bezier(.2,.9,.3,1.2);font-size:15px}
+#toast.show{transform:none}
+#toast svg{position:absolute;left:12px;top:12px;width:28px;height:28px;fill:var(--pink)}
+#toast .tt{font-size:9px;color:var(--pink);margin-bottom:6px}
+#banner{position:absolute;top:34%;left:0;right:0;text-align:center;opacity:0;transition:opacity .4s;pointer-events:none}
+#banner.show{opacity:1}
+#banner .b1{display:inline-block;font-size:clamp(20px,4.4vw,46px);padding:18px 30px;background:linear-gradient(90deg,transparent,rgba(10,0,20,.85) 15%,rgba(10,0,20,.85) 85%,transparent);color:var(--amber);text-shadow:3px 3px 0 var(--pink),0 0 24px var(--pink);width:100%}
+#banner .b2{font-size:22px;color:var(--green);margin-top:10px;text-shadow:2px 2px 0 #000}
+#banner.district .b1{color:var(--cyan);text-shadow:3px 3px 0 #7a1dff,0 0 24px var(--cyan)}
+#mm{position:absolute;left:16px;bottom:16px;width:190px;height:190px;pointer-events:auto}
+#mmc{width:190px;height:190px;border-radius:50%;cursor:pointer;display:block}
+.qb{position:absolute;width:40px;height:40px;border-radius:50%;background:var(--glass);border:2px solid rgba(255,255,255,.3);color:#fff;display:grid;place-items:center;cursor:pointer;font:600 10px "Pixelify Sans",monospace}
+.qb:hover,.qb:focus-visible{border-color:var(--amber);outline:none}
+.qb svg{width:20px;height:20px;fill:#fff}
+#qbM{left:166px;top:-6px}#qbJ{left:190px;top:40px}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:40;transition:opacity .6s}
+</style>
+<div id="hud">
+  <div id="status">
+    <div id="badge" class="glass"><div class="d px" id="dname">TAGUIG - EMBO</div><div class="t"><span id="clock">16:45</span><small id="clockl">GOLDEN HOUR</small></div><div id="wxb" class="wxb"></div><div id="repb" class="wxb" style="color:#ffd9ef"></div></div>
+    <div id="paws" class="glass"></div>
+    <div id="cash" class="glass"><div class="m">₱ <span id="tansan">0</span> <span style="font-size:13px">TANSAN</span></div><div class="tr">TREATS × <span id="treats">0</span></div></div>
+    <div id="zoom" class="glass"><div style="font-size:13px">RUSH HOUR ZOOMIES <span id="zoomv">0%</span></div><div class="bar"><i id="zoomb"></i></div></div>
+  </div>
+  <div id="obj" class="glass" title="Open quest drawer [J]">
+    <div class="k main px" id="okind">MAIN MISSION</div>
+    <div class="n" id="oname">Fishball Heist</div>
+    <div class="p" id="oprog">0/1 FISHBALL</div>
+    <div class="row"><svg id="arrow" viewBox="0 0 32 32"><path d="M16 2 L28 26 L16 20 L4 26 Z" fill="#2ee6ff" stroke="#000" stroke-width="2"/></svg><span id="dist">--m</span></div>
+    <div class="h">[J] ALL TASKS · [M] MAP</div>
+  </div>
+  <div id="toast" class="glass"><svg viewBox="0 0 24 24"><use href="#paw"/></svg><div class="tt px">CAT INSTINCT</div><div id="toastt"></div></div>
+  <div id="banner"><div class="b1 px" id="b1">MISSION PASSED!</div><div class="b2" id="b2">+50 TANSAN</div></div>
+  <div id="napbar"><i id="napi"></i></div><div id="stam" class="glass">STAMINA<i id="stami"></i></div>
+  <div id="pill"></div>
+  <div id="mm">
+    <canvas id="mmc" width="190" height="190" title="World map [M]"></canvas>
+    <button class="qb" id="qbM" title="World map [M]" aria-label="World map">MAP</button>
+    <button class="qb" id="qbJ" title="Quest log [J]" aria-label="Quest log">J</button>
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute"><defs><symbol id="paw" viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5.5" ry="4.6"/><ellipse cx="5.2" cy="10" rx="2.2" ry="2.8"/><ellipse cx="9.3" cy="5.6" rx="2.2" ry="2.9"/><ellipse cx="14.7" cy="5.6" rx="2.2" ry="2.9"/><ellipse cx="18.8" cy="10" rx="2.2" ry="2.8"/></symbol></defs></svg>
+
+<style>
+.ovl{position:fixed;inset:0;z-index:20;display:none}
+.ovl.open{display:block}
+#drawer{background:rgba(6,2,14,.55)}
+#drawer .pan{position:absolute;top:14px;left:14px;bottom:14px;width:min(440px,calc(100vw - 28px));padding:18px;overflow-y:auto;border-left:4px solid var(--amber)}
+#drawer h2{font-size:14px;margin:0 0 4px;color:var(--amber)}
+#drawer .sub{font-size:13px;opacity:.7;margin-bottom:12px}
+.cat{font-size:10px;margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.cat i{display:inline-block;padding:4px 8px;font-style:normal;color:#000}
+.cat.job i{background:#ff8a1a}.cat.main i{background:var(--amber)}.cat.side i{background:var(--cyan)}.cat.daily i{background:var(--pink)}
+.qi{display:flex;gap:10px;align-items:flex-start;padding:10px;margin-bottom:6px;background:rgba(255,255,255,.05);border:1px solid transparent;cursor:pointer;width:100%;text-align:left;color:inherit;font:inherit}
+.qi:hover,.qi:focus-visible{border-color:rgba(255,255,255,.35);outline:none}
+.qi.pin{border-color:var(--pink);box-shadow:0 0 12px rgba(255,62,165,.4)}
+.qi.done{opacity:.45}
+.qi.lock{opacity:.35;cursor:not-allowed}
+.qi .ck{width:18px;height:18px;border:2px solid #fff;flex:none;margin-top:2px;display:grid;place-items:center;font-size:12px}
+.qi.done .ck{background:var(--green);border-color:var(--green);color:#000}
+.qi .t{font-weight:700;font-size:16px}
+.qi .ds{font-size:13px;opacity:.75;margin-top:2px}
+.qi .pr{margin-left:auto;font-size:13px;color:var(--cyan);white-space:nowrap}
+.dh{font-size:12px;opacity:.6;margin-top:10px}
+#map{background:#0b0716}
+#mapc{position:absolute;inset:0;width:100%;height:100%;cursor:grab;image-rendering:pixelated}
+#map .top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;pointer-events:none}
+#map .top *{pointer-events:auto}
+#map .ttl{font-size:13px;color:var(--cyan)}
+.btn{background:var(--glass);border:1px solid rgba(255,255,255,.3);color:#fff;font:600 15px "Pixelify Sans",monospace;padding:10px 14px;cursor:pointer;min-height:44px}
+.btn:hover,.btn:focus-visible{border-color:var(--amber);outline:none}
+#mtip{position:absolute;padding:8px 12px;font-size:14px;pointer-events:none;display:none;max-width:280px;border-left:3px solid var(--amber)}
+#map .leg{position:absolute;bottom:14px;left:14px;padding:10px 14px;font-size:13px;line-height:1.7}
+#pause{background:rgba(6,2,14,.72)}
+#pause .pan{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(560px,calc(100vw - 28px));max-height:calc(100vh - 28px);overflow:auto;padding:22px;border-top:4px solid var(--pink)}
+#pause h1{font-size:20px;margin:0 0 6px;color:var(--pink);text-shadow:2px 2px 0 #000}
+#pause h3{font-size:10px;color:var(--cyan);margin:18px 0 8px}
+#pause .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#pxset .btn.on{border-color:var(--pink);box-shadow:0 0 10px var(--pink)}
+#pause .keys{font-size:14px;line-height:1.7;columns:2;column-gap:20px}
+#pause .keys b{color:var(--amber)}
+#start{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(255,120,60,.35),rgba(20,6,30,.92) 70%)}
+#start .c{text-align:center;padding:24px;max-width:640px}
+#start h1{font-size:clamp(26px,6vw,56px);margin:0;color:var(--amber);text-shadow:4px 4px 0 var(--pink),0 0 30px rgba(255,62,165,.6);line-height:1.15}
+#start .s{font-size:12px;color:var(--cyan);margin:14px 0 22px;line-height:1.7}
+#start p{font-size:17px;line-height:1.5;opacity:.9}
+#go{font:700 15px "Press Start 2P",monospace;padding:16px 26px;background:var(--pink);color:#fff;border:0;cursor:pointer;box-shadow:4px 4px 0 #6a0b44;margin-top:12px}
+#go:hover,#go:focus-visible{background:var(--amber);color:#000;outline:none}
+#load{font-size:13px;opacity:.7;margin-top:12px}
+</style>
+<div id="drawer" class="ovl"><div class="pan glass">
+  <h2 class="px">QUEST &amp; TASK LOG</h2>
+  <div class="sub">Click any unlocked task to pin it as your active reminder.</div>
+  <div id="qlist"></div>
+  <div class="dh">[TAB] / [J] to close</div>
+</div></div>
+
+<div id="map" class="ovl">
+  <canvas id="mapc"></canvas>
+  <div class="top glass"><span class="ttl px">METRO MANILA · STRAY ROUTE</span><span style="font-size:13px;opacity:.75">Drag to pan · scroll to zoom · click a landmark to nap-travel</span><button class="btn" id="mapx">Close [M]</button></div>
+  <div class="leg glass"><span style="color:#ff8a1a">●</span> Street job &nbsp; <span style="color:var(--amber)">◆</span>/<span style="color:#5ab0ff">!</span> Landmark challenge &nbsp; <span style="color:var(--green)">■</span> Checkpoint &nbsp; <span style="color:var(--pink)">●</span> Fast travel</div>
+  <div id="mtip" class="glass"></div>
+</div>
+
+<div id="pause" class="ovl"><div class="pan glass">
+  <h1 class="px">PAUSED</h1>
+  <div style="font-size:14px;opacity:.75">Puspin is grooming. Take your time.</div>
+  <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="resume">Resume [Esc]</button><button class="btn" id="mute">Sound: on</button><button class="btn" id="bloomb">Bloom: on</button></div>
+  <h3 class="px">TIME OF DAY</h3>
+  <div class="g"><button class="btn" data-tod="dusk">Golden hour</button><button class="btn" data-tod="night">Night</button></div>
+  <h3 class="px">WEATHER</h3>
+  <div class="g"><button class="btn" data-wx="auto">Auto cycle</button><button class="btn" data-wx="sunny">Sunny / Golden Hour</button><button class="btn" data-wx="drizzle">Habagat Drizzle</button><button class="btn" data-wx="bagyo">Bagyo Storm</button></div>
+  <h3 class="px">PIXEL SIZE</h3>
+  <div class="g" id="pxset"><button class="btn" data-px="240">Chunky (240p)</button><button class="btn" data-px="360">Retro (360p)</button><button class="btn" data-px="540">Soft (540p)</button><button class="btn" data-px="720">Fine (720p)</button><button class="btn" data-px="0">Off · realistic (default)</button></div>
+  <h3 class="px">CONTROLS</h3>
+  <div class="keys">
+    <div><b>WASD / Arrows</b> move</div><div><b>Shift</b> zoomies (sprint)</div><div><b>Space</b> jump</div><div><b>E / Click</b> swipe, interact</div><div><b>F (hold 3s)</b> hapon nap</div><div><b>V</b> meow</div><div><b>Mouse drag / Q · R</b> orbit camera</div><div><b>Wheel</b> zoom camera</div><div><b>Tab / J</b> quest log</div><div><b>M</b> world map</div>
+  </div>
+  <h3 class="px">CREDITS</h3>
+  <div style="font-size:13px;line-height:1.5;opacity:.85">Pickup trucks, motorcycles, Forbes Park houses and tree tiles: <b>Kenney Starter Kits</b> (Racing, City Builder) by Kenney — <a href="https://kenney.nl" style="color:var(--cyan)">kenney.nl</a>. Player cat &amp; colony cats: <b>calico cat model by sumpitueslag</b> (Sketchfab), rigged; walk/run/leap/loaf animation is procedural. Jeepney &amp; tricycle 3D models: user-supplied. Everything else is procedural.<details style="margin-top:6px"><summary style="cursor:pointer">License</summary><div style="font-size:11px;opacity:.75;margin-top:6px">MIT License — Copyright (c) 2023-2025 Kenney. Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</div></details></div>
+  <h3 class="px">DEBUG · QUICK UNLOCK &amp; TELEPORT</h3>
+  <div class="g">
+    <button class="btn" data-dbg="u1">Unlock BGC</button>
+    <button class="btn" data-dbg="u2">Unlock Makati</button>
+    <button class="btn" data-dbg="t0">Teleport Taguig</button>
+    <button class="btn" data-dbg="t1">Teleport BGC</button>
+    <button class="btn" data-dbg="t2">Teleport Makati</button>
+    <button class="btn" data-dbg="t3">Teleport Hari ledge</button>
+    <button class="btn" data-dbg="cl">Replay cloud parting</button>
+    <button class="btn" data-dbg="wa">Wanted +1</button>
+    <button class="btn" data-dbg="wc">Clear wanted</button>
+    <button class="btn" data-dbg="cm">Complete pinned task</button><button class="btn" data-dbg="nj">Spawn a street job</button>
+    <button class="btn" data-dbg="rs">Reset all progress</button>
+  </div>
+</div></div>
+
+<div id="start"><div class="c">
+  <h1 class="px">PUSPIN</h1>
+  <div class="s px">TAGUIG → BGC → MAKATI</div>
+  <p>You're a calico stray with big city dreams. Live street jobs pop up around Embo, BGC and Makati based on the weather, the traffic and who's around. Earn Street Rep to open each checkpoint and become <b>Hari ng Metro</b>.</p>
+  <p style="font-size:14px;opacity:.75">WASD move · Shift zoomies · Space jump · E swipe · V meow · F nap · J quests · M map · Esc pause</p>
+  <button id="go">PLAY</button>
+  <div id="load">Loading 3D engine…</div>
+  <div class="ver" style="font-size:11px;opacity:.5;margin-top:10px">v@@VERSION@@</div>
+</div></div>
+<div id="fade"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script><!-- @GAME_JS --></script>
+</body>
+</html>

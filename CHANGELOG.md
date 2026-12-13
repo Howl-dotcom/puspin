@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to Puspin. Versions follow `0.MINOR.PATCH` during early access.
+
+## [0.1.0] - 2026-12-13
+First tracked release.
+
+### Added
+- Real-map Taguig (Embo) → BGC → Makati world with C-5, EDSA, Pasig River, MRT-3 and district checkpoints
+- Calico puspin player model with procedural walk / gallop / leap / swipe / meow / loaf animation
+- Real jeepney and tricycle models in traffic and as parked set pieces
+- Live traffic (jeepneys, tricycles, motos, buses, trucks); leap onto stopped vehicles and ride them
+- Dynamic street jobs (daga hunt, tuyo delivery, kitten rescue, ride, heist) and Street Rep progression
+- Weather: maaraw, habagat drizzle, bagyo storm with lightning and flooding; esteros and footbridges
+- Night lighting, storefront interiors, HDR bloom, minimap and world map, procedural audio
+
+### Fixed
+- 3D models failed to load in sandboxed hosting (textures now decoded in memory)
