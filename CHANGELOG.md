@@ -2,6 +2,10 @@
 
 All notable changes to Puspin. Versions follow `0.MINOR.PATCH` during early access.
 
+## [0.2.1] - 2026-12-13
+### Changed
+- Loading screen studio credit now reads "Howl's Development presents"
+
 ## [0.2.0] - 2026-12-13
 ### Added
 - Loading screen with the Puspin logo, a progress bar driven by real asset loading, rotating street tips and "Press any key"
