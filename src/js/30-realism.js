@@ -71,10 +71,9 @@ function kExtra(){if(!KM.moto)return;for(const [x,z,r] of KPARK){const m=KM.moto
       bAdd(gm,TPL.box,1,.9,.06,px,h*.68,pz,1,f[2]);bAdd(C(0x2a2a2a),TPL.box,1.15,.08,.12,px,h*.68-.48,pz,1,f[2]);}}}}
   bFlush();}
 // ---- night/day controller (runs after weather each frame)
-function applyNight(dt){const n=clamp((G.clock-(18*60+40))/55,0,1);NIGHT.n=n;SKYU.uNight.value=n;
-  sun.intensity=lerp(sun.intensity,.2,n);sun.color.lerp(MOON,n);hemi.intensity=lerp(hemi.intensity,.06,n);hemi.color.lerp(LIN(0x34406a),n);
-  amb.intensity+=n*.03;scene.fog.color.lerp(LIN(0x161c2a),n*.9);scene.fog.density+=n*.003;postMat.uniforms.ex.value=lerp(postMat.uniforms.ex.value,1.4,n);for(const w of watchers)w.cone.children[0].material.opacity*=1-.5*n;
+function applyNight(dt){const n=TOD.night;NIGHT.n=n;SKYU.uNight.value=n;
+  amb.intensity+=n*.03;for(const w of watchers)w.cone.children[0].material.opacity*=1-.5*n;
   coneMat.opacity=Math.max(n,WX.cloud*.6)*(.05+WX.rain*.07);updLightPool(dt);}
-document.querySelectorAll('[data-tod]').forEach(b=>b.addEventListener('click',()=>{G.clock=b.dataset.tod==='night'?20*60:17*60+20;closeOverlay();}));
+document.querySelectorAll('[data-tod]').forEach(b=>b.addEventListener('click',()=>{G.clock={day:11*60,dusk:17*60+30,night:20*60+30}[b.dataset.tod]||17*60+30;closeOverlay();}));
 linearizeBasics();
 

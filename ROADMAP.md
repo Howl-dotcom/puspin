@@ -79,6 +79,7 @@ Pillars (from the design brainstorm, 2026-12-13):
 - [x] v0.1: Real-map Taguig/BGC/Makati, traffic, weather and flooding, street jobs, real jeepney/tricycle/cat models
 - [x] v0.2: Loading screen, logo, title menu, story/controls/options/credits panels
 - [x] v0.3: GTA-style switch intro with five random opening scenes
+- [x] v0.5.1: Quiet HUD, 24-hour lighting, house detailing, street life clutter, realistic water tanks
 - [x] v0.5: Parkour: climbing, ledge grab, wall jump, landing polish, Embo rooftop route, race vs Kidlat
 - [x] v0.4.2: ElevenLabs audio: SFX, ambience, music, Taglish NPC voices, volume sliders
 - [x] v0.4.1: Touch controls, quality presets with auto-downgrade, compact phone layouts

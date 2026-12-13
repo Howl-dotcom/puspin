@@ -74,7 +74,7 @@ canvas#gl{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelate
 #qbM{left:166px;top:-6px}#qbJ{left:190px;top:40px}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:40;transition:opacity .6s}
 </style>
-<div id="hud">
+<div id="hud" class="q">
   <div id="status">
     <div id="badge" class="glass"><div class="d px" id="dname">TAGUIG - EMBO</div><div class="t"><span id="clock">16:45</span><small id="clockl">GOLDEN HOUR</small></div><div id="wxb" class="wxb"></div><div id="repb" class="wxb" style="color:#ffd9ef"></div></div>
     <div id="paws" class="glass"></div>
@@ -269,6 +269,20 @@ kbd.w{min-width:64px}
 .cr b{font-size:16px}
 .vol-box{display:flex;flex-direction:column;gap:6px;width:100%;margin-top:6px}.vol-row{display:grid;grid-template-columns:110px 1fr 34px;align-items:center;gap:10px;font-size:13px;opacity:.9}.vol-row input{width:100%;accent-color:#ffb22e}.vol-row b{text-align:right;font-variant-numeric:tabular-nums}
 #raceHud{position:fixed;top:72px;left:50%;transform:translateX(-50%);display:none;gap:14px;align-items:center;padding:8px 18px;border-radius:14px;background:rgba(18,10,28,.82);border:2px solid #ffd400;color:#fff4e8;font-family:"Pixelify Sans",monospace;font-size:15px;z-index:30;pointer-events:none}#raceHud.on{display:flex}#raceHud b{font-size:26px;color:#ffd400}#raceHud b.cd{font-size:56px;padding:4px 18px}body.menu #raceHud,body.ovl #raceHud{display:none}
+/* ---- quiet HUD (v0.5.1): panels appear only when they matter ---- */
+#paws,#cash,#badge .wxb{transition:opacity .5s,max-height .5s,margin .5s;overflow:hidden}
+#hud.q #paws:not(.show){opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:-8px}
+#hud.q #cash:not(.show){opacity:0;max-height:0;padding-top:0;padding-bottom:0;margin-top:-8px}
+#hud.q #badge:not(.show) .wxb{opacity:0;max-height:0}
+#hud.q #badge{padding:6px 10px}#hud.q #badge .t{font-size:16px;margin-top:2px}
+#hud.q #obj{width:min(280px,calc(100vw - 200px));padding:8px 12px;transition:opacity .6s}
+#hud.q #obj .k,#hud.q #obj .h{display:none}
+#hud.q #obj .n{font-size:15px;margin:0 0 2px}#hud.q #obj .p{font-size:12px}#hud.q #obj .row{margin-top:4px}#hud.q #obj #arrow{width:20px;height:20px}#hud.q #obj #dist{font-size:14px}
+#hud.q #obj.idle{opacity:.5}
+#hud.q #toast{top:14px;bottom:auto;left:50%;width:min(400px,calc(100vw - 640px));min-width:240px;padding:8px 12px 8px 40px;font-size:13px;transform:translate(-50%,-30px);opacity:0;transition:transform .4s,opacity .4s}
+#hud.q #toast.show{transform:translate(-50%,0);opacity:1}
+#hud.q #toast svg{width:20px;height:20px;left:10px;top:9px}#hud.q #toast .tt{display:none}
+#hud.q #mm{width:150px;height:150px}#hud.q #mmc{width:150px;height:150px}
 .op-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:15px}
 .op-col{flex-direction:column;align-items:flex-start;gap:10px}
 .op-btn,.op-seg button{font:10px "Press Start 2P",monospace;padding:9px 12px;background:rgba(255,255,255,.08);color:#fff4e8;border:1px solid rgba(255,255,255,.18);cursor:pointer}
@@ -299,7 +313,7 @@ body.menu #hud,body.menu #mmc,body.menu .qb,body.menu #toast{opacity:0!important
   <div style="font-size:14px;opacity:.75">Puspin is grooming. Take your time.</div>
   <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="resume">Resume [Esc]</button><button class="btn" id="mute">Sound: on</button><button class="btn" id="bloomb">Bloom: on</button></div>
   <h3 class="px">TIME OF DAY</h3>
-  <div class="g"><button class="btn" data-tod="dusk">Golden hour</button><button class="btn" data-tod="night">Night</button></div>
+  <div class="g"><button class="btn" data-tod="day">Daytime</button><button class="btn" data-tod="dusk">Golden hour</button><button class="btn" data-tod="night">Night</button></div>
   <h3 class="px">WEATHER</h3>
   <div class="g"><button class="btn" data-wx="auto">Auto cycle</button><button class="btn" data-wx="sunny">Sunny / Golden Hour</button><button class="btn" data-wx="drizzle">Habagat Drizzle</button><button class="btn" data-wx="bagyo">Bagyo Storm</button></div>
   <h3 class="px">QUALITY</h3>

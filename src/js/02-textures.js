@@ -65,7 +65,7 @@ T.concrete=mkNormal(canvasTex(128,128,(g,w,h)=>{g.fillStyle='#a29a8f';g.fillRect
   g.fillStyle='rgba(60,54,48,.55)';g.fillRect(0,0,w,1);g.fillRect(0,0,1,h);g.fillStyle='rgba(255,255,255,.12)';g.fillRect(0,1,w,1);g.fillRect(1,0,1,h);}),.6);
 T.pavers=mkNormal(canvasTex(128,128,(g,w,h)=>{g.fillStyle='#8a7a68';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=16)for(let x=((y/16)%2)*16;x<w+32;x+=32){const v=rr(-18,18);g.fillStyle=`rgb(${200+v},${180+v},${156+v})`;g.fillRect(x+1,y+1,30,14);g.fillStyle='rgba(0,0,0,.08)';g.fillRect(x+1,y+12,30,3);}
   speck(g,w,h,1500,['rgba(0,0,0,.12)','rgba(255,255,255,.1)']);blotch(g,w,h,10,'#3a3028',5,14);}),1.6);
-T.hollow=mkNormal(canvasTex(128,128,(g,w,h)=>{g.fillStyle='#8d8882';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=16)for(let x=((y/16)%2)*16;x<w+32;x+=32){const v=rr(-14,14);g.fillStyle=`rgb(${146+v},${140+v},${132+v})`;g.fillRect(x+1,y+1,30,14);g.fillStyle='rgba(40,36,32,.45)';g.fillRect(x+7,y+5,6,6);g.fillRect(x+19,y+5,6,6);}
+T.hollow=mkNormal(canvasTex(128,128,(g,w,h)=>{g.fillStyle='#8d8882';g.fillRect(0,0,w,h);for(let y=0;y<h;y+=16)for(let x=((y/16)%2)*16;x<w+32;x+=32){const v=rr(-14,14);g.fillStyle=`rgb(${146+v},${140+v},${132+v})`;g.fillRect(x+1,y+1,30,14);g.fillStyle='rgba(255,255,255,.06)';g.fillRect(x+1,y+1,30,1);}
   speck(g,w,h,1800,['rgba(0,0,0,.15)','rgba(255,255,255,.12)']);streaks(g,w,h,10,'rgba(30,26,20,.8)');grimeB(g,w,h,.5);}),1.8);
 function wallTex(col,trim){return mkNormal(canvasTex(128,128,(g,w,h)=>{g.fillStyle=col;g.fillRect(0,0,w,h);g.globalAlpha=.35;blotch(g,w,h,30,'#000',4,14);blotch(g,w,h,24,'#fff',4,12);g.globalAlpha=1;speck(g,w,h,2200,['rgba(0,0,0,.1)','rgba(255,255,255,.12)']);
   for(let y=0;y<h;y+=16){g.fillStyle='rgba(0,0,0,.05)';g.fillRect(0,y,w,1);}

@@ -1,6 +1,6 @@
 // ================= GAME STATE / QUESTS =================
 const G={tansan:0,treats:0,unlocked:[true,false,false],reveal:[1,0,0],revealAnim:[0,0,0],capsFound:0,wanted:0,wantedPeak:0,lastSeen:-99,decay:0,chased:false,
-  pinned:null,lastProg:0,lastToast:-99,time:0,clock:20*60,zoomAcc:0,zoomLastA:null,zoomIdle:0,paused:true,overlay:null,dist:0,subzone:'',finished:false};
+  pinned:null,lastProg:0,lastToast:-99,time:0,clock:16*60,zoomAcc:0,zoomLastA:null,zoomIdle:0,paused:true,overlay:null,dist:0,subzone:'',finished:false};
 const v=(x,y,z)=>new V3(x,y,z);
 const Q=[
  {id:'t1',d:0,cat:'side',name:'Fishball Heist',goal:1,unit:'FISHBALL SKEWER',hint:'Wait for Kuya Ben to turn away, hop onto the fishball cart counter and press [E] to swipe a skewer.',tgt:()=>v(6,1,4.9)},

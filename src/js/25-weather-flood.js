@@ -2,19 +2,20 @@
 // WEATHER MANAGER · ESTEROS & FLOOD · TRAFFIC MANAGER
 // =====================================================================
 // ---------- sky dome (replaces flat background so clouds can roll in) ----------
-const SKYU={uCloud:{value:0},uT:{value:0},uFlash:{value:0},uDusk:{value:0},uNight:{value:0}};
+const SKYU={uCloud:{value:0},uT:{value:0},uFlash:{value:0},uDusk:{value:0},uNight:{value:0},uDay:{value:0},uSun:{value:new V3(-.72,.54,.47)}};
 const skyDome=new THREE.Mesh(new THREE.SphereGeometry(300,48,24),new THREE.ShaderMaterial({uniforms:SKYU,side:THREE.BackSide,depthWrite:false,fog:false,
   vertexShader:'varying vec3 vD;void main(){vD=normalize(position);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`uniform float uCloud,uT,uFlash,uDusk,uNight;varying vec3 vD;
+  fragmentShader:`uniform float uCloud,uT,uFlash,uDusk,uNight,uDay;uniform vec3 uSun;varying vec3 vD;
   float h(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
   float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
   float fbm(vec2 p){return n(p)*.5+n(p*2.1)*.27+n(p*4.3)*.15+n(p*8.7)*.08;}
   void main(){float y=vD.y;vec3 top=mix(vec3(.08,.06,.2),vec3(.03,.03,.07),uDusk),mid=mix(vec3(.85,.32,.28),vec3(.35,.12,.25),uDusk),hor=mix(vec3(1.35,.72,.38),vec3(.6,.25,.3),uDusk);
+   top=mix(top,vec3(.035,.14,.48),uDay);mid=mix(mid,vec3(.14,.36,.78),uDay);hor=mix(hor,vec3(.42,.6,.86),uDay);
    vec3 c=y>0.?mix(hor,mix(mid,top,smoothstep(.15,.7,y)),smoothstep(0.,.16,y)):hor*.35;
-   vec3 sd=normalize(vec3(-.72,.54,.47));c+=vec3(3.5,1.8,.7)*pow(max(dot(vD,sd),0.),90.)*(1.-uCloud)*(1.-uNight);c=mix(c,vec3(.01,.014,.032)+vec3(.24,.11,.04)*pow(1.-max(y,0.),7.),uNight);
+   vec3 sd=normalize(uSun);c+=mix(vec3(3.5,1.8,.7),vec3(2.4,2.2,1.9),uDay)*pow(max(dot(vD,sd),0.),90.)*(1.-uCloud)*(1.-uNight);c=mix(c,vec3(.01,.014,.032)+vec3(.24,.11,.04)*pow(1.-max(y,0.),7.),uNight);
    vec3 storm=mix(vec3(.2,.21,.25),vec3(.07,.075,.09),smoothstep(0.,.6,y));c=mix(c,storm,uCloud*.92);
    vec2 q=vD.xz/(y+.25)*1.6;q=floor(q*24.)/24.;float cl=fbm(q+vec2(uT*.015,uT*.006));float cov=mix(.62,.28,uCloud);
-   float m=smoothstep(cov,cov+.08,cl)*smoothstep(-.02,.12,y);vec3 cc=mix(mix(vec3(1.3,.75,.6),vec3(.12,.12,.15),uCloud),vec3(.07,.055,.06),uNight)*(.75+.35*cl);
+   float m=smoothstep(cov,cov+.08,cl)*smoothstep(-.02,.12,y);vec3 cc=mix(mix(mix(vec3(1.3,.75,.6),vec3(1.05,1.07,1.12),uDay),vec3(.12,.12,.15),uCloud),vec3(.07,.055,.06),uNight)*(.75+.35*cl);
    c=mix(c,cc,m*mix(.75,.97,uCloud));c+=vec3(.9,.95,1.2)*uFlash*(.4+m);c+=vec3(step(.9975,h(floor(vD.xz/(y+.3)*260.))))*uNight*(1.-m)*smoothstep(.1,.4,y)*.9;gl_FragColor=vec4(c,1.);}`}));
 skyDome.renderOrder=-10;skyDome.frustumCulled=false;scene.add(skyDome);scene.background=null;
 // ---------- rain ----------
@@ -44,13 +45,13 @@ function updWeather(dt){const t=G.time;
   if(WX.storm>.6){WX.flashCD-=dt;if(WX.flashCD<=0){WX.flashCD=rr(5,13);lightning();}}
   WX.flash=Math.max(0,WX.flash-dt*5);boltM.opacity=WX.flash>.2?WX.flash:0;
   // lights & fog
-  const cl=WX.cloud;SKYU.uCloud.value=cl;SKYU.uT.value=t;SKYU.uFlash.value=WX.flash;SKYU.uDusk.value=clamp((G.clock-(17*60+20))/110,0,1)*.8;
+  const cl=WX.cloud;SKYU.uCloud.value=cl;SKYU.uT.value=t;SKYU.uFlash.value=WX.flash;SKYU.uDusk.value=TOD.dusk;
   sun.intensity*=(1-.82*cl);hemi.color.lerp(LIN(0x8a96b0),cl*.8);hemi.intensity=hemi.intensity*(1-.2*cl)+.18*cl;
   amb.color.setRGB(.25+WX.flash*3,.27+WX.flash*3,.35+WX.flash*3.4);amb.intensity=.06+cl*.1+WX.flash*.8;
-  scene.fog.density=.0055+cl*.011+WX.rain*.004;scene.fog.color.lerp(LIN(0x4a5262),cl*.85);
+  scene.fog.density=Math.max(TOD.fogD,1.15/camera.far)+cl*.011+WX.rain*.004;scene.fog.color.lerp(LIN(0x4a5262),cl*.85);
   postMat.uniforms.ex.value+=WX.flash*.9-cl*.08;WETU.value=Math.max(WX.rain,WETU.value-dt*.01);
   if(Math.floor(t*2)!==WX._envT){WX._envT=Math.floor(t*2);const ei=(1-.55*cl)*(1-.82*NIGHT.n);for(const k in MC)if(MC[k].isMeshStandardMaterial)MC[k].envMapIntensity=ei;}
-  skyDome.position.copy(camera.position);
+  skyDome.position.copy(camera.position);skyDome.scale.setScalar(Math.min(1,camera.far*.85/300));
   // rain streaks (slanted by wind)
   const n=Math.floor(RAINN*Math.min(1,WX.rain*1.05));rainG.setDrawRange(0,n*2);rainM.opacity=Math.min(.6,WX.rain*.7);
   if(n>0){const wx=-WX.wind*.45,wz=WX.wind*.2,sp=20+WX.storm*8,cx=camera.position.x,cz=camera.position.z,cy=P.pos.y;const L=.55+WX.storm*.5;

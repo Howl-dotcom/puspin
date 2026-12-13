@@ -15,7 +15,7 @@ function updHUD(dt){
   if(d!==G.dist){G.dist=d;}
   setT('dname',DIST[d].name);
   const hh=Math.floor(G.clock/60)%24,mm=Math.floor(G.clock%60);setT('clock',`${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}`);
-  setT('clockl',G.clock<18*60?'GOLDEN HOUR':G.clock<19*60?'TAKIPSILIM':'GABI');
+  {const c=G.clock%1440;setT('clockl',c<5*60?'HATINGGABI':c<11*60?'UMAGA':c<13*60?'TANGHALI':c<17*60?'HAPON':c<18*60+15?'GOLDEN HOUR':c<19*60?'TAKIPSILIM':'GABI');}
   setT('tansan',String(G.tansan));setT('treats',String(G.treats));
   pawSv.forEach((s,i)=>s.classList.toggle('on',i<G.wanted));pawsEl.classList.toggle('chase',G.chased);
   // subzone toast
@@ -33,7 +33,7 @@ function updHUD(dt){
   // zoom meter
   const zq=QI('m5');const showZ=d===2&&G.unlocked[2]&&!zq.done;$('zoom').style.display=showZ?'block':'none';if(showZ){setT('zoomv',zq.prog+'%');$('zoomb').style.width=zq.prog+'%';}
   // idle reminder
-  if(q&&!q.done&&G.time-G.lastProg>18&&G.time-G.lastToast>18){toast(`REMINDER: ${q.hint} — Press [J] for all tasks`);G.lastProg=G.time;}
+  if(q&&!q.done&&G.time-G.lastProg>75&&G.time-G.lastToast>40){toast(`REMINDER: ${q.hint} — Press [J] for all tasks`);G.lastProg=G.time;}
   // nap bar
   const nb=$('napbar');if(P.napHold>.05&&!P.napping){nb.style.display='block';$('napi').style.width=(P.napHold/3*100)+'%';}else nb.style.display='none';
   // context pill
@@ -44,7 +44,7 @@ function updHUD(dt){
   const zoomZone=d===2&&inRect(P.pos,PIECE.M)&&Lp.x>125&&Lp.x<153&&Lp.z<1&&Lp.z>-20&&!zq.done;if(zoomZone)pills.push(['SHIFT','ZOOMIES',1]);
   if(nearStoppedVeh()&&P.onGround)pills.push(['SPACE','LEAP ON',1]);if(WATER.deep)pills.push(['!','DEEP WATER',1]);
   {const st=$('stam');if(WATER.stamina<99.5||WATER.inWater){st.style.display='block';$('stami').style.width=WATER.stamina+'%';}else st.style.display='none';}
-  if(!pills.length){pills.push(['E','SWIPE',0],['V','MEOW',0],['SHIFT','ZOOMIES',0]);}
+  if(!pills.length&&G.time<90){pills.push(['E','SWIPE',0],['V','MEOW',0],['SHIFT','ZOOMIES',0]);}
   const html=pills.map(([k,l,h])=>`<div class="pl${h?' hot':''}"><b>[${k}]</b>${l}</div>`).join('');if(hudCache.pill!==html){hudCache.pill=html;$('pill').innerHTML=html;}
 }
 

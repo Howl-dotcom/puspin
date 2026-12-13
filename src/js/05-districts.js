@@ -10,13 +10,13 @@ const toL=p=>inRect(p,PIECE.M,8)?new V3(-(p.x-142.5-PIECE.M.cx),p.y,-(p.z-PIECE.
 const legacyOf=p=>(inRect(p,PIECE.B,8)||inRect(p,PIECE.M,8))?toL(p):p;
 
 // house helper with yero roof (flat collider, slight slope visual)
-const yeroMeshes=[];
+const yeroMeshes=[];const HOUSES05=[];
 function house(x0,x1,z0,z1,h,wallT,roofI,o={}){
   const w=x1-x0,d=z1-z0,cx=(x0+x1)/2,cz=(z0+z1)/2;
   box(w,h,d,TM('w'+wallT.uuid,wallT),cx,0,cz,{map:'#b9876a',s:2});
   const r=new THREE.Mesh(new THREE.BoxGeometry(w+.5,.14,d+.6),TM('y'+roofI,T.yero[roofI]));boxUV(r.geometry,w+.5,.14,d+.6,1.5);
   r.position.set(cx,h+.07,cz);r.rotation.x=(o.front>0?-1:1)*0.06;r.castShadow=true;r.receiveShadow=true;scene.add(r);
-  const c=addCol(x0,h,z0,x1,h+.14,z1,'yero');yeroMeshes.push(c);
+  const c=addCol(x0,h,z0,x1,h+.14,z1,'yero');yeroMeshes.push(c);HOUSES05.push({x0,x1,z0,z1,h,front:o.front||0});
   // windows on front face
   if(o.front){const fz=o.front>0?z1+.02:z0-.02;const n=Math.max(1,Math.floor(w/3.2));
     for(let i=0;i<n;i++){const wx=x0+(i+.5)*w/n;const fl=h>4.5?2:1;for(let f=0;f<fl;f++){

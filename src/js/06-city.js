@@ -28,7 +28,7 @@ ROADS.forEach((r,i)=>{const y=r.k==='hwy'?.028:r.k==='main'?.022+i*.0004:.018+i*
 for(const gr of GREENS){const sh=new THREE.Shape(gr.p.map(([x,z])=>new THREE.Vector2(x,-z)));const g=new THREE.ShapeGeometry(sh);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)/2,uv.getY(i)/2);
   const m=new THREE.Mesh(g,TM('grassR',T.grass));m.rotation.x=-Math.PI/2;m.position.y=.016;m.receiveShadow=true;scene.add(m);}
 // ---------- merged batches (buildings, trees) ----------
-const BT={};const TPL={box:new THREE.BoxGeometry(1,1,1).toNonIndexed(),ico:new THREE.IcosahedronGeometry(1,0),cone:new THREE.ConeGeometry(1,1,6).toNonIndexed()};
+const BT={};const TPL={box:new THREE.BoxGeometry(1,1,1).toNonIndexed(),ico:new THREE.IcosahedronGeometry(1,0),cone:new THREE.ConeGeometry(1,1,6).toNonIndexed(),cyl:new THREE.CylinderGeometry(1,1,1,10).toNonIndexed(),torus:new THREE.TorusGeometry(1,.42,6,12).rotateX(Math.PI/2).toNonIndexed()};const HOUSESB=[];
 function bAdd(mat,tpl,sx,sy,sz,x,y,z,s=2,ry=0){const ck=Math.floor(x/48)+'_'+Math.floor(z/48);const key=mat.uuid+'|'+ck;let b=BT[key];if(!b)b=BT[key]={mat,p:[],n:[],u:[]};
   const P=tpl.attributes.position,N=tpl.attributes.normal,U=tpl.attributes.uv;const isBox=tpl===TPL.box;const dims=[[sz,sy],[sz,sy],[sx,sz],[sx,sz],[sx,sy],[sx,sy]];const c=Math.cos(ry),sn=Math.sin(ry);
   for(let i=0;i<P.count;i++){let px=P.getX(i)*sx,pz=P.getZ(i)*sz;const rx=px*c+pz*sn,rz=-px*sn+pz*c;b.p.push(rx+x,P.getY(i)*sy+y,rz+z);const nx=N.getX(i),nz=N.getZ(i);b.n.push(nx*c+nz*sn,N.getY(i),-nx*sn+nz*c);
@@ -86,10 +86,42 @@ const used=new Set();seed=4242;
 const glassMats=[M('gl1e',{map:T.glass,emissive:0xffffff,emissiveMap:T.glassE,emissiveIntensity:.6}),M('gl2',{map:T.glass2})];
 function cityTower(cx,cz,hw,hd,h){const gm=glassMats[(rnd()*2)|0];bBox(TM('cc',T.concrete),cx-hw-.4,0,cz-hd-.4,cx+hw+.4,3,cz+hd+.4,3);bBox(gm,cx-hw,3,cz-hd,cx+hw,h,cz+hd,4);
   if(rnd()<.5)bBox(C(0xd0d0d0),cx-hw*.6,h,cz-hd*.6,cx+hw*.6,h+2.5,cz+hd*.6,2);addCol(cx-hw-.4,0,cz-hd-.4,cx+hw+.4,h,cz+hd+.4,'bld');mapRects.push({x0:cx-hw,z0:cz-hd,x1:cx+hw,z1:cz+hd,c:'#c3cad6',h});}
-function houseB(cx,cz,hw,hd,h,wt,ri){bBox(TM('w'+wt.uuid,wt),cx-hw,0,cz-hd,cx+hw,h,cz+hd,2);bBox(TM('y'+ri,T.yero[ri]),cx-hw-.25,h,cz-hd-.25,cx+hw+.25,h+.14,cz+hd+.25,1.5);
-  addCol(cx-hw,0,cz-hd,cx+hw,h,cz+hd,'bld');addCol(cx-hw,h,cz-hd,cx+hw,h+.14,cz+hd,'yero');mapRects.push({x0:cx-hw,z0:cz-hd,x1:cx+hw,z1:cz+hd,c:['#e4d9c8','#ddd0bd','#e8dccb','#d8cbb8'][ri%4],h});}
+function houseB(cx,cz,hw,hd,h,wt,ri){const flat=hRand(cz,cx)()<.32;bBox(TM('w'+wt.uuid,wt),cx-hw,0,cz-hd,cx+hw,h,cz+hd,2);
+  if(flat)bBox(HD.slab,cx-hw-.05,h,cz-hd-.05,cx+hw+.05,h+.14,cz+hd+.05,2);else bBox(TM('y'+ri,T.yero[ri]),cx-hw-.25,h,cz-hd-.25,cx+hw+.25,h+.14,cz+hd+.25,1.5);
+  houseDeco(cx-hw,cx+hw,cz-hd,cz+hd,h,{flat,door:true});HOUSESB.push({x0:cx-hw,x1:cx+hw,z0:cz-hd,z1:cz+hd,h,flat});
+  addCol(cx-hw,0,cz-hd,cx+hw,h,cz+hd,'bld');addCol(cx-hw,h,cz-hd,cx+hw,h+.14,cz+hd,flat?'solid':'yero');mapRects.push({x0:cx-hw,z0:cz-hd,x1:cx+hw,z1:cz+hd,c:['#e4d9c8','#ddd0bd','#e8dccb','#d8cbb8'][ri%4],h});}
 function midB(cx,cz,hw,hd,h){const ms=[TM('hb',T.hollow),TM('cc',T.concrete),glassMats[1]];const mm=ms[(rnd()*3)|0];bBox(mm,cx-hw,0,cz-hd,cx+hw,h,cz+hd,3);
   if(rnd()<.6)bBox(TM('ac',T.ac),cx-1,h,cz-.6,cx+.2,h+.9,cz+.6,1);addCol(cx-hw,0,cz-hd,cx+hw,h,cz+hd,'bld');mapRects.push({x0:cx-hw,z0:cz-hd,x1:cx+hw,z1:cz+hd,c:'#d8d4ce',h});}
+// ---------- house detailing (v0.5.1): columns, beam band, plinth, framed windows, awnings, flat roofs with rebar ----------
+// uses its own position-seeded random so the rest of the city layout stays exactly the same
+function hRand(x,z){let s=(Math.floor(x*73.1)*374761393+Math.floor(z*91.7)*668265263)>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+const HD={col:M('hTrim',{color:0xd6cfc2,roughness:.9}),plinth:M('hPlinth',{color:0x5e544a,roughness:.95}),frame:M('hFrame',{color:0x2c2a2a,roughness:.6}),
+  glass:M('hGlass',{color:0x1b2530,roughness:.22,metalness:.35}),jal:M('hJal',{color:0x8fa3ad,roughness:.35,metalness:.3}),grille:M('hGrille',{color:0x1a1a1a,roughness:.5}),
+  slab:TM('cc',T.concrete),rebar:M('hRebar',{color:0x4a3626,roughness:.7,metalness:.3}),
+  awn:[TM('y0',T.yero[0]),TM('y2',T.yero[2]),TM('y4',T.yero[4])],paint:[0x2a6edb,0x2a9a5a,0xc8402a,0xe0a020,0x7a3aa0].map((c,i)=>M('hDoor'+i,{color:c,roughness:.7}))};
+function hWindow(R,ax,face,u,y,sgn,awn){// ax: 'x' = window on a z-face (spans x), 'z' = on an x-face
+  const w=rr2(R,.8,1.25),h=rr2(R,.75,1.05),o=sgn*.035,f=face;
+  const B=(u0,y0,d0,u1,y1,d1,m)=>ax==='x'?bBox(m,u0,y0,Math.min(f+d0,f+d1),u1,y1,Math.max(f+d0,f+d1),1):bBox(m,Math.min(f+d0,f+d1),y0,u0,Math.max(f+d0,f+d1),y1,u1,1);
+  B(u-w/2-.07,y-.07,0,u+w/2+.07,y+h+.07,o,HD.frame);
+  const jal=R()<.5;B(u-w/2,y,0,u+w/2,y+h,o*1.6,jal?HD.jal:HD.glass);
+  if(jal)for(let k=1;k<6;k++)B(u-w/2,y+h*k/6-.01,0,u+w/2,y+h*k/6+.01,o*2.2,HD.frame);
+  if(R()<.55)for(let k=1;k<5;k++)B(u-w/2+w*k/5-.012,y,0,u-w/2+w*k/5+.012,y+h,o*2.6,HD.grille);
+  B(u-w/2-.12,y-.13,0,u+w/2+.12,y-.07,sgn*.16,HD.col);
+  if(awn&&R()<.6)B(u-w/2-.2,y+h+.18,0,u+w/2+.2,y+h+.24,sgn*.55,HD.awn[(R()*3)|0]);}
+function rr2(R,a,b){return a+(b-a)*R();}
+function houseDeco(x0,x1,z0,z1,h,o){const R=hRand(x0+x1,z0+z1);o=o||{};const two=h>4.4;
+  for(const[x,z]of[[x0,z0],[x1,z0],[x0,z1],[x1,z1]])bBox(HD.col,x-.13,0,z-.13,x+.13,h+(o.flat?.55:0),z+.13,1);
+  bBox(HD.plinth,x0-.03,0,z0-.03,x1+.03,.32,z1+.03,1);
+  if(two){const y=Math.min(2.85,h-1.4);bBox(HD.col,x0-.06,y,z0-.06,x1+.06,y+.24,z1+.06,1);}
+  const floors=two?[1.05,Math.min(3.6,h-1.25)]:[1.05];
+  const faces=[['x',z1,1,x0,x1],['x',z0,-1,x0,x1],['z',x1,1,z0,z1],['z',x0,-1,z0,z1]];
+  for(const[ax,face,sgn,a,b]of faces){if(o.skipFront&&ax==='x'&&sgn===o.skipFront)continue;const L=b-a;if(L<2.6)continue;const n=Math.max(1,Math.floor(L/3));
+    for(const fy of floors)for(let i=0;i<n;i++){if(R()<.18)continue;hWindow(R,ax,face,a+(i+.5)*L/n+rr2(R,-.25,.25),fy,sgn,true);}}
+  if(o.door){const[ax,face,sgn,a,b]=faces[(R()*2)|0];const u=rr2(R,a+.9,b-.9);const m=HD.paint[(R()*5)|0];
+    if(ax==='x')bBox(m,u-.45,0,Math.min(face,face+sgn*.05),u+.45,2.05,Math.max(face,face+sgn*.05),1);else bBox(m,Math.min(face,face+sgn*.05),0,u-.45,Math.max(face,face+sgn*.05),2.05,u+.45,1);}
+  if(o.flat){for(const[ax0,az0,ax1,az1]of[[x0,z0,x1,z0+.14],[x0,z1-.14,x1,z1],[x0,z0,x0+.14,z1],[x1-.14,z0,x1,z1]])bBox(HD.slab,ax0,h,az0,ax1,h+.55,az1,1);
+    for(const[x,z]of[[x0,z0],[x1,z0],[x0,z1],[x1,z1]])for(let k=0;k<4;k++){const dx=(k%2-.5)*.12,dz=((k>>1)-.5)*.12,hh=rr2(R,.5,1.1);bBox(HD.rebar,x+dx-.012,h+.55,z+dz-.012,x+dx+.012,h+.55+hh,z+dz+.012,1);}}}
+for(const H of HOUSES05)houseDeco(H.x0,H.x1,H.z0,H.z1,H.h,{skipFront:H.front});
 // pass 1: towers on a 14 m grid in Makati CBD and BGC
 for(let x=WB.x0+7;x<WB.x1;x+=14)for(let z=WB.z0+7;z<WB.z1;z+=14){const zn=zoneAt(x,z);if(zn!=='cbd'&&zn!=='bgc')continue;const hw=rr(4.2,5.8),hd=rr(4.2,5.8);
   if(!clearOf(x,z,Math.max(hw,hd)*1.2+1.5))continue;cityTower(x,z,hw,hd,zn==='cbd'?rr(24,82):rr(20,66));for(const dx of[-3.5,3.5])for(const dz of[-3.5,3.5])used.add(Math.round((x+dx-WB.x0)/7)+','+Math.round((z+dz-WB.z0)/7));}

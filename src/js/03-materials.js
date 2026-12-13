@@ -14,7 +14,7 @@ function tuneMat(k,m){
   if(/^(gl|tgl)/.test(k)){m.roughness=.14;m.metalness=.75;m.emissiveIntensity=1.4;}
   else if(/^t(r0|r1|r2|loop|alley|hwy|main|asph2)$/.test(k)){m.roughness=.78;m.metalness=.05;m.onBeforeCompile=sh=>wetShader(sh,0);m.customProgramCacheKey=()=>'wet';}
   else if(/^t(g0|g1|g2|lot)$/.test(k)){m.onBeforeCompile=sh=>wetShader(sh,1);m.customProgramCacheKey=()=>'wetG';}
-  else if(/^ty\d/.test(k)){m.roughness=.4;m.metalness=.6;}
+  else if(/^ty\d/.test(k)){m.roughness=.66;m.metalness=.3;}
   else if(k==='jp'||k==='jpf'){m.roughness=.28;m.metalness=.65;}
   else if(k==='water'){m.roughness=.03;m.metalness=.3;}
   else if(k==='cup'||k==='catEye'){m.roughness=.05;}

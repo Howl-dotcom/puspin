@@ -2,7 +2,29 @@
 
 All notable changes to Puspin. Versions follow `0.MINOR.PATCH` during early access.
 
-## [0.5.0] - 2026-12-13 · Parkour
+## [0.5.1] - 2026-12-13 · Linis at Buhay
+### Changed
+- **Quiet HUD:** wanted paws only appear with heat, tansan only for a few seconds after it changes, weather and Street Rep only
+  after a change; compact objective card that dims while idle; toasts moved to the top centre; generic key hints disappear after
+  the first 90 seconds; "REMINDER" toasts are much rarer; smaller minimap
+- **Real 24-hour day/night cycle:** morning, noon, afternoon, golden hour, dusk and a proper dark night with moonlight;
+  blue daytime sky and a sun that moves across it; the clock now wraps past midnight; new clock labels (Umaga, Tanghali, Hapon…);
+  the game starts at 16:00; "Daytime" button in the pause menu
+- Yero roofs are less mirror-like (no more white glare at golden hour); fewer, softer dust motes outside golden hour
+- Poly water tanks: ribbed, domed, matte, with lid, PVC pipes and a steel angle-bar frame (black finish tank, blue decor tank)
+
+### Added
+- House detailing on every Embo house: exposed concrete corner columns, floor-beam bands, stained plinths, framed windows
+  (jalousie or glass, some with grilles), window sills, small yero awnings, painted doors; a third of houses get flat concrete
+  roofs with parapets and exposed rebar
+- Street life: fiesta banderitas across the Embo road, tangled service wires from poles to houses, tarpaulins on house fronts,
+  potted plants by doors; rooftop tires, TV antennas, roof sampayan with laundry, plants and blue drums
+
+### Fixed
+- Black sky on LOW and MEDIUM quality (the sky dome was beyond the draw distance); fog now fades distant buildings into the sky
+- Cleaner hollow-block texture (no more dark "perforated" dots)
+
+ - 2026-12-13 · Parkour
 ### Added
 - **Climbing:** jump at a wall, gate, pole, tree or stall and hold toward it to scramble up (grip stamina, then you slide)
 - **Ledge grab + mantle:** within reach of a top edge the cat pulls itself up automatically

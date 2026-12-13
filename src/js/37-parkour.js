@@ -71,11 +71,18 @@ const ROOF={tanks:[],line:null};
   ROOF.line=[];for(let i=0;i<N;i++){const x0=17.2+i*3.6/N,x1=x0+3.6/N,y=ry0+(ry1-ry0)*(i+.5)/N;ROOF.line.push(addCol(x0,y-.06,-11.07,x1,y,-10.93,'solid'));}
   const shirts=[0xff3ea5,0x2ee6ff,0xffd400,0xffffff,0x7dff6a];for(let i=0;i<5;i++){const m=plane(.42,.5,M('shirt'+i,{color:shirts[i],side:THREE.DoubleSide}),17.7+i*.7,(ry0+ry1)/2-.32,-11,0);m.castShadow=true;}
   // water tanks on stilts (the last one is the race finish)
-  // water tanks on hollow-block stands (the last one is the race finish)
-  const tank=(x,z,base)=>{boxA(x-1,base,z-1,x+1,base+1.6,z+1,TM('hb',T.hollow),{kind:'solid'});
-    boxA(x-1.15,base+1.6,z-1.15,x+1.15,base+1.72,z+1.15,leg,{kind:'solid'});
-    const t=cyl(.75,.75,1.3,metal,x,base+1.72,z,14);addCol(x-.62,base+1.72,z-.62,x+.62,base+3.02,z+.62,'solid');ROOF.tanks.push(t);return base+3.02;};
-  ROOF.finishY=tank(30,-11,3.74);tank(-6,-12.5,5.34);})();
+  // poly water tanks (ribbed, domed, lid, PVC pipes) on a hollow-block base with a steel angle-bar frame
+  const prof=[[0,0],[.56,0],[.6,.04]];for(let i=0;i<4;i++){const y=.08+i*.27;prof.push([.6,y],[.585,y+.12],[.6,y+.135]);}
+  prof.push([.6,1.18],[.54,1.27],[.38,1.33],[.16,1.36],[0,1.36]);const tankGeo=new THREE.LatheGeometry(prof.map(q=>new THREE.Vector2(q[0],q[1])),20);
+  const pvc=M('pvc',{color:0xd8d8d0,roughness:.55}),steel=M('angleBar',{color:0x4a4d52,roughness:.6,metalness:.4});
+  const tank=(x,z,base,col)=>{boxA(x-1,base,z-1,x+1,base+1.6,z+1,TM('hb',T.hollow),{kind:'solid'});
+    for(const[dx,dz]of[[-.92,-.92],[.92,-.92],[-.92,.92],[.92,.92]])boxA(x+dx-.04,base+1.6,z+dz-.04,x+dx+.04,base+1.98,z+dz+.04,steel,{col:false});
+    boxA(x-1.15,base+1.6,z-1.15,x+1.15,base+1.68,z+1.15,steel,{kind:'solid'});
+    const m=new THREE.Mesh(tankGeo,M('polyTank'+col,{color:col,roughness:.78}));m.position.set(x,base+1.68,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);
+    cyl(.15,.16,.07,M('polyLid'+col,{color:col===0x1c1d20?0x2a2b30:0x1f4fb0,roughness:.7}),x,base+1.68+1.35,z,12);
+    const pi=cyl(.03,.03,1.9,pvc,x+.62,base-.05,z+.35,6);cyl(.03,.03,.5,pvc,x+.62,base+1.82,z+.35,6).rotation.z=Math.PI/2;
+    addCol(x-.5,base+1.68,z-.5,x+.5,base+1.68+1.38,z+.5,'solid');ROOF.tanks.push(m);return base+1.68+1.38;};
+  ROOF.finishY=tank(30,-11,3.74,0x1c1d20);tank(-6,-12.5,5.34,0x2a5fc8);})();
 
 // ---------- rival cat: Kidlat (tuxedo) ----------
 const RIVAL=(function(){const r=buildCat();const black=M('furTux',{color:0x16161a,roughness:.8});
@@ -86,7 +93,7 @@ const RACE_PATH=[[-31,0,-5.4,'run'],[-31,0,-6.8,'run'],[-31,3.54,-7.2,'climb'],[
   [-17,3.12,-10.5,'run'],[-16.1,3.74,-10.5,'hop'],[-12.7,3.74,-10.5,'run'],[-11.5,5.34,-10.5,'hop'],[-4.3,5.34,-10.5,'run'],[-1.7,4.02,-10.5,'run'],
   [-.8,3.54,-10.8,'hop'],[7.7,3.54,-11,'run'],[10.4,4.14,-11,'hop'],[17.2,4.22,-11,'run'],[20.8,3.84,-11,'run'],[21.6,3.74,-11,'run'],
   [28.9,3.74,-11,'run'],[29.6,5.46,-10.6,'hop'],[30,ROOF.finishY,-11,'hop']].map(a=>({p:new V3(a[0],a[1],a[2]),how:a[3]}));
-const RACE_CP=[[-32,3.54,-11],[-20.5,3.12,-9.5],[-8,5.34,-10.5],[3,3.54,-11],[19,4.05,-11],[30,ROOF.finishY,-11]].map(a=>new V3(...a));
+const RACE_CP_=0;const RACE_CP=[[-32,3.54,-11],[-20.5,3.12,-9.5],[-8,5.34,-10.5],[3,3.54,-11],[19,4.05,-11],[30,ROOF.finishY,-11]].map(a=>new V3(...a));
 const RACE={on:false,phase:'',t:0,cd:0,cp:0,wins:0,best:0,rings:[],hud:null};
 const RIVAL_MARK=new THREE.Sprite(new THREE.SpriteMaterial({map:iconTex('!','#1a1a1a','#ffd400'),depthTest:false,transparent:true}));RIVAL_MARK.scale.setScalar(.38);RIVAL_MARK.renderOrder=8;scene.add(RIVAL_MARK);
 (function buildRings(){const mat=new THREE.MeshBasicMaterial({color:0xffd400,transparent:true,opacity:.75,depthWrite:false});
