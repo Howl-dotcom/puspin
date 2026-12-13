@@ -2,6 +2,13 @@
 
 All notable changes to Puspin. Versions follow `0.MINOR.PATCH` during early access.
 
+## [0.2.0] - 2026-12-13
+### Added
+- Loading screen with the Puspin logo, a progress bar driven by real asset loading, rotating street tips and "Press any key"
+- Title menu over a slowly orbiting live city view: Play, How to Play, Story, Options, Credits
+- Separate panels for the story, keycap controls guide, options (sound, bloom, resolution) and credits
+- Keyboard menu navigation (arrows/WASD, Enter, Esc) with UI sounds; version shown on the menu
+
 ## [0.1.0] - 2026-12-13
 First tracked release.
 

@@ -38,6 +38,13 @@ async def run(port):
         pg.on('console', lambda m: errors.append(m.text) if m.type == 'warning' and 'model' in m.text else None)
         await pg.goto(f'http://127.0.0.1:{port}/smoke.html')
         await pg.wait_for_function("!document.getElementById('go').disabled", timeout=180000)
+        await pg.wait_for_function('window.__bootReady===true', timeout=60000)
+        await pg.keyboard.press('Enter')                       # loading screen: PRESS ANY KEY
+        await pg.wait_for_function("!document.getElementById('start').classList.contains('hidden')", timeout=10000)
+        await pg.wait_for_timeout(900)
+        if '--shots' in sys.argv:
+            (DIST / 'shots').mkdir(exist_ok=True)
+            await pg.screenshot(path=str(DIST / 'shots' / 'title.png'))
         await pg.click('#go')
         await pg.wait_for_timeout(6000)
         r = await pg.evaluate("""(()=>{const g=__game;return {cat:!!g.cat.skin,kenney:Object.keys(g.KM).length,

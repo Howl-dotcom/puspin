@@ -1,5 +1,7 @@
 // ===== CSP-safe GLB parsing: decode embedded textures in memory (no blob:/data: fetch) =====
 function glbParse(buf,onLoad,onErr){
+  LOAD.begin();const _ok=onLoad,_er=onErr;let _fin=false;const fin=()=>{if(!_fin){_fin=true;LOAD.end();}};
+  onLoad=g=>{try{_ok(g);}finally{fin();}};onErr=e=>{fin();if(_er)_er(e);};
   try{
     const u8=new Uint8Array(buf),dv=new DataView(buf),jl=dv.getUint32(12,true);
     const json=JSON.parse(new TextDecoder().decode(u8.subarray(20,20+jl)));

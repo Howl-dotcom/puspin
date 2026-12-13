@@ -21,7 +21,7 @@ function render(){updDust(1/60,performance.now()/1000);renderer.setRenderTarget(
 CAM.tgt.set(P.pos.x,P.pos.y+.55,P.pos.z);
 requestAnimationFrame(frame);
 $('load').textContent='Ready. Press PLAY (sound on).';
-$('go').addEventListener('click',()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();$('start').style.display='none';G.paused=false;G.started=true;G.lastProg=G.time;
+$('go').addEventListener('click',()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();$('start').classList.add('hidden');G.paused=false;G.started=true;G.lastProg=G.time;
   setTimeout(()=>toast('Welcome to Embo, Puspin! Street jobs pop up around you based on the weather, traffic and who is around. Finish 3 in a district to earn the Street Rep that opens the next checkpoint. [J] = live job board.'),900);sfx.meow(1.1);});
 window.__game={keys,pressed,G,P,Q,step,render,tp,debug,openOverlay,closeOverlay,unlockDistrict,addProg,CAM};
 
